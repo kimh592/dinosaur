@@ -836,7 +836,7 @@ const f2=v=>v.toFixed(1);
 const EGG='M300 70 C392 70 452 210 452 300 C452 392 388 452 300 452 C212 452 148 392 148 300 C148 210 208 70 300 70 Z';
 const EGGIN='transform="translate(300 261) scale(.955) translate(-300 -261)"';
 const EGGSHADE='M452 300 C452 392 388 452 300 452 C350 430 412 380 420 300 C425 230 404 150 362 100 C420 140 452 220 452 300 Z';
-/* The egg plates are image files: images/anatomy/egg-outside.webp and egg-cross-section.webp (1184 x 1024).
+/* Egg and chick plates are image files in images/anatomy/ (1184 x 1024).
    They are placed over the whole 600 x 520 plate, so pin positions below are in plate units. */
 const plateImg=src=>`<image href="${src}" x="0" y="0" width="600" height="520" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>`;
 function eggOuter(){return plateImg('images/anatomy/egg-outside.webp')+scale(64,'1 cm');}
@@ -882,40 +882,9 @@ const CHICK={
   belly:'M258 312 C268 356 304 384 344 388 C392 392 426 366 440 330 C424 362 388 376 346 374 C304 372 274 348 258 312 Z',
   cheek:'M428 196 C440 204 452 206 462 200'
 };
-function chickOuter(){
-  const r=rng(31),cid='chc'+(++UID);let tex='';
-  const legA=rleg(326,356,322,438,'#e0a24a',{k:.7}),legB=rleg(366,356,372,434,'#d39446',{k:.7});
-  return `<path d="M262 452 C320 460 430 460 472 452" fill="none" stroke="${INK}" opacity=".3"/>`+
-    layer({ink:`<g opacity=".9">${legB.ink}</g>`+legA.ink})+
-    layer({defs:`<clipPath id="${cid}"><path d="${CHICK.sil}"/></clipPath>`,base:P(CHICK.sil),
-      wash:W(CHICK.sil,'#f0d06a')+W(CHICK.belly,'#d6a744','opacity=".5"')+W('M376 170 C392 148 430 146 450 168 C430 160 400 160 376 170 Z','#f7e08a','opacity=".7"')+W(CHICK.wing,'#e2b64c')+W(CHICK.upper,'#d79a52')+W(CHICK.lower,'#c48748'),
-      hatch:`<g clip-path="url(#${cid})">${W(CHICK.belly,'url(#hatch)','opacity=".4"')}</g>`,
-      ink:P(CHICK.sil,'stroke-width="1.3"')+P(CHICK.wing,'stroke-width="1"')+P(CHICK.upper,'stroke-width="1"')+P(CHICK.lower,'stroke-width=".9"'),
-      fine:P('M388 282 C366 276 342 278 326 288 M390 292 C370 288 348 290 334 296','stroke-width=".6"'),
-      top:`<circle cx="434" cy="177" r="5.2" fill="#3b2a1e"/><circle cx="434.4" cy="177" r="3" fill="${INK}"/><circle cx="435.8" cy="175.6" r=".9" fill="#fff" opacity=".8"/><path d="M481 188 l4.5 2.6 l-4 1.6 Z" fill="#f7f4ea" stroke="${INK}" stroke-width=".5"/>`})+scale(74,'2 cm');
-}
-function chickInner(){
-  return layer({
-    wash:W('M300 290 C330 300 345 340 335 380 C320 386 305 370 300 345 C296 325 294 305 300 290 Z','#d97a68')+W('M412 300 C404 330 380 350 350 354 C360 330 384 310 412 300 Z','#d97a68')+`<circle cx="330" cy="330" r="28" fill="#efb03a"/>`,
-    hatch:W('M300 290 C330 300 345 340 335 380 C320 386 305 370 300 345 C296 325 294 305 300 290 Z','url(#hatchR)'),
-    ink:`<g stroke-dasharray="2 5" opacity=".45" stroke-width="1.1">${P(CHICK.sil)}${P(CHICK.upper)}</g>`+
-      `<path d="M378 194 C373 168 390 148 414 146 C434 145 449 155 455 169 C448 182 440 196 431 206 C413 215 386 212 378 194 Z" fill="${PAPER}" stroke-width="1.3"/>`+
-      P('M392 156 C400 168 404 184 401 204 M410 148 C413 160 419 168 428 168','stroke-width=".8" stroke-dasharray="3 2.5"')+
-      `<ellipse cx="434" cy="180" rx="15.5" ry="14.5" fill="url(#hatch)" stroke-width="1.1"/><ellipse cx="434" cy="180" rx="15.5" ry="14.5" fill="${PAPER}" fill-opacity=".55" stroke="none"/>`+
-      Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2,b=(i+.8)/14*Math.PI*2,R=10,r2=6.8;return`<path d="M${(434+Math.cos(a)*r2).toFixed(1)} ${(180+Math.sin(a)*r2).toFixed(1)} L${(434+Math.cos(a)*R).toFixed(1)} ${(180+Math.sin(a)*R).toFixed(1)} L${(434+Math.cos(b)*R).toFixed(1)} ${(180+Math.sin(b)*R).toFixed(1)}" stroke-width=".6"/>`;}).join('')+
-      `<path d="M451 170 C461 174 472 181 484 191 C474 192 463 192 452 193 C449 186 449 177 451 170 Z" fill="${PAPER}" stroke-width="1.15"/><ellipse cx="465" cy="181" rx="5" ry="2.2" transform="rotate(25 465 181)" fill="url(#hatch)" stroke-width=".7"/>`+
-      `<path d="M480 188 q4 0 5 3 q-3 1 -5 0 Z" fill="${PAPER}" stroke-width=".8"/>`+
-      `<path d="M452 193 L421 201" stroke="${INK}" stroke-width="3.4"/><path d="M452 193 L421 201" stroke="${PAPER}" stroke-width="1.6"/>`+
-      `<path d="M415 195 L421 201 L419 209 L412 207 Z" fill="${PAPER}" stroke-width=".9"/>`+
-      `<path d="M412 207 C430 203 456 199 481 197 C471 202 453 207 435 210 C424 211 416 211 412 207 Z" fill="${PAPER}" stroke-width="1.05"/>`+
-      chain([392,222],[378,236],[360,250],5,9,7)+chain([360,250],[310,250],[268,272],7,11,7)+
-      P('M348 254 Q338 280 352 304 M334 254 Q322 282 336 310 M320 256 Q308 284 320 314','stroke-width="1.2"')+
-      P('M410 300 C404 330 380 352 344 356 L340 340 C368 334 388 318 396 298 Z','stroke-dasharray="4 3"')+
-      `<circle cx="330" cy="330" r="28" stroke-width="1.1"/>`+
-      bone(372,262,330,286,4)+bone(330,286,372,294,3)+
-      bone(300,292,338,338,6)+bone(338,338,326,384,5)+bone(326,384,322,438,4)+
-      P('M322 438 L333 441 L344 443 L354 445 M322 438 L330 444 L338 448 M322 438 L330 439 L339 439 M322 438 L316 441','stroke-width="2"')})+scale(74,'2 cm');
-}
+/* Chick plates: images/anatomy/chick-outside.webp and chick-skeleton.png (1184 x 1024). */
+function chickOuter(){return plateImg('images/anatomy/chick-outside.webp')+scale(70,'2 cm');}
+function chickInner(){return plateImg('images/anatomy/chick-skeleton.png')+scale(70,'2 cm');}
 function henInner(){
   const rs=[[414,216],[400,216],[386,216],[372,216],[358,218]],re=[[436,272],[420,286],[404,298],[388,310],[372,320]];
   let ribs='';rs.forEach((s,i)=>{const e=re[i];ribs+=`<path d="M${s[0]} ${s[1]} Q${s[0]+16} ${(s[1]+e[1])/2} ${e[0]} ${e[1]}" stroke="${INK}" stroke-width="4.4"/><path d="M${s[0]} ${s[1]} Q${s[0]+16} ${(s[1]+e[1])/2} ${e[0]} ${e[1]}" stroke="${PAPER}" stroke-width="2.4"/>`;});
@@ -1091,19 +1060,19 @@ const STAGES={
       {n:'Air space',t:'first breath here',a:[300,425],p:[392,494],d:'Much larger now. On day 19 or 20 the chick will poke into it and start breathing air.'}]}},
   chick:{name:'Hatchling',cap:'fig. 3 · Chick, one day old',kv:[['40 g','about ⅔ of the egg'],['32–35 °C','needs warmth'],['~3 days','without food']],
     outer:{draw:chickOuter,parts:[
-      {n:'Egg tooth',t:'caruncle',a:[483,190],p:[524,150],d:'A hard tip on the beak used to pip through the shell on day 21. It falls off or is reabsorbed within a few days of hatching.'},
-      {n:'Eyes',t:'open at hatch',a:[434,177],p:[470,112],d:'Chicks hatch with open eyes and can peck accurately within hours. Biologists call this being precocial: born ready to go.'},
-      {n:'Natal down',t:'first feathers',a:[392,150],p:[352,110],d:'Fluffy down traps heat, but a chick cannot fully control its body temperature for its first weeks. It runs under the hen to warm up.'},
-      {n:'Wing',t:'feathers first',a:[352,288],p:[290,214],d:'Real feathers start on the wings within days. A chick can flutter-hop at about two weeks old.'},
-      {n:'Navel',t:'yolk sac scar',a:[350,392],p:[290,430],d:'Just before hatching, the chick pulls the leftover yolk into its belly. The navel seals over it.'},
-      {n:'Feet',t:'ready to walk',a:[350,444],p:[430,486],d:'Within hours a chick can walk, follow its mother and imprint on the first moving thing it sees.'}]},
+      {n:'Egg tooth',t:'caruncle',a:[456,151],p:[520,120],d:'A hard tip on the beak used to pip through the shell on day 21. It falls off or is reabsorbed within a few days of hatching.'},
+      {n:'Eyes',t:'open at hatch',a:[402,133],p:[440,60],d:'Chicks hatch with open eyes and can peck accurately within hours. Biologists call this being precocial: born ready to go.'},
+      {n:'Natal down',t:'first feathers',a:[243,188],p:[200,110],d:'Fluffy down traps heat, but a chick cannot fully control its body temperature for its first weeks. It runs under the hen to warm up.'},
+      {n:'Wing',t:'feathers first',a:[253,228],p:[130,240],d:'Real feathers start on the wings within days. A chick can flutter-hop at about two weeks old.'},
+      {n:'Navel',t:'yolk sac scar',a:[284,324],p:[200,420],d:'Just before hatching, the chick pulls the leftover yolk into its belly. The navel seals over it.'},
+      {n:'Feet',t:'ready to walk',a:[324,405],p:[430,486],d:'Within hours a chick can walk, follow its mother and imprint on the first moving thing it sees.'}]},
     inner:{draw:chickInner,parts:[
-      {n:'Skull',t:'still fusing',a:[404,160],p:[370,108],d:'Huge compared with the body. The skull bones have not fused yet, and the brain grows fast in the first weeks.'},
-      {n:'Eye socket',t:'orbit',a:[434,178],p:[484,128],d:'The eyes take up much of the head. Each eye is larger than the brain hemisphere behind it.'},
-      {n:'Keel',t:'mostly cartilage',a:[392,326],p:[462,352],d:'The breastbone keel is soft cartilage at hatch and turns to bone over months. Flight muscles stay small for now.'},
-      {n:'Yolk sac',t:'packed lunch',a:[330,334],p:[262,396],d:'The leftover yolk can feed a chick for up to three days. That is why newly hatched chicks can be shipped without food or water.'},
-      {n:'Leg muscles',t:'built to walk',a:[312,322],p:[236,320],d:'Legs are already strong at hatch, so the chick can forage beside the hen from day one.'},
-      {n:'Spine',t:'vertebral column',a:[312,252],p:[290,200],d:'A short neck for now. The neck lengthens fast as the chick grows into its adult proportions.'}]}},
+      {n:'Skull',t:'still fusing',a:[395,51],p:[250,50],d:'Huge compared with the body. The skull bones have not fused yet, and the brain grows fast in the first weeks.'},
+      {n:'Eye socket',t:'orbit',a:[442,84],p:[530,150],d:'The eyes take up much of the head. Each eye is larger than the brain hemisphere behind it.'},
+      {n:'Keel',t:'mostly cartilage',a:[367,276],p:[462,352],d:'The breastbone keel is soft cartilage at hatch and turns to bone over months. Flight muscles stay small for now.'},
+      {n:'Yolk sac',t:'packed lunch',a:[228,314],p:[150,400],d:'The leftover yolk can feed a chick for up to three days. That is why newly hatched chicks can be shipped without food or water.'},
+      {n:'Leg muscles',t:'built to walk',a:[289,324],p:[360,430],d:'Legs are already strong at hatch, so the chick can forage beside the hen from day one.'},
+      {n:'Spine',t:'vertebral column',a:[284,167],p:[240,110],d:'A short neck for now. The neck lengthens fast as the chick grows into its adult proportions.'}]}},
   chicken:{name:'Adult hen',cap:'fig. 4 · Rhode Island Red',kv:[['2–3 kg','hen; roosters 3–4 kg'],['41 °C','body temperature'],['~300','eggs a year, modern layer']],
     hen:{draw:henOuter,parts:[
       {n:'Comb',t:'single comb',a:[482,80],p:[470,36],d:'Bare, blood-rich skin that releases heat. A hen\'s comb is smaller than a rooster\'s and turns bright red when she is laying.'},
