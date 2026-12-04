@@ -836,26 +836,11 @@ const f2=v=>v.toFixed(1);
 const EGG='M300 70 C392 70 452 210 452 300 C452 392 388 452 300 452 C212 452 148 392 148 300 C148 210 208 70 300 70 Z';
 const EGGIN='transform="translate(300 261) scale(.955) translate(-300 -261)"';
 const EGGSHADE='M452 300 C452 392 388 452 300 452 C350 430 412 380 420 300 C425 230 404 150 362 100 C420 140 452 220 452 300 Z';
-function eggOuter(){
-  const r=rng(11),lid='loupe'+(++UID);let sp='';
-  for(let i=0;i<130;i++){const x=170+r()*260,y=95+r()*340;if(((x-300)/138)**2+((y-275)/172)**2<1)sp+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.7+r()*1.6).toFixed(1)}" fill="#7a5532" opacity="${(.25+r()*.4).toFixed(2)}"/>`;}
-  const r2=rng(5);let pores='';
-  for(let y=148;y<240;y+=10)for(let x=462;x<552;x+=10)pores+=`<circle cx="${(x+r2()*5).toFixed(1)}" cy="${(y+r2()*5).toFixed(1)}" r="${(1.3+r2()*1.5).toFixed(1)}" fill="${INK}" opacity=".7"/>`;
-  return layer({defs:`<clipPath id="${lid}"><circle cx="505" cy="190" r="46"/></clipPath>`,
-    wash:W(EGG,'#d9b48a')+`<circle cx="505" cy="190" r="46" fill="#dcbb93"/>`,
-    hatch:W(EGGSHADE,'url(#hatch)','opacity=".75"')+`<ellipse cx="300" cy="462" rx="120" ry="9" fill="url(#hatch)" opacity=".6"/>`,
-    ink:P(EGG)+`<circle cx="505" cy="190" r="46" stroke-width="2.6"/>`+P('M438 218 L466 202'),
-    fine:P('M232 150 C250 118 280 104 300 104',`stroke-width="3" opacity=".6" stroke="#fff"`),
-    top:sp+`<g clip-path="url(#${lid})">${pores}</g><text class="label" x="488" y="262">×40</text>`})+scale(67,'1 cm');
-}
-function eggInner(){
-  let rings='';for(let i=1;i<6;i++)rings+=`<circle cx="300" cy="285" r="${70-i*11}"/>`;
-  return layer({
-    wash:W(EGG,'#e4c8a0')+W(EGG,'#dde6e1',EGGIN)+`<ellipse cx="300" cy="285" rx="112" ry="138" fill="#c4d6cd"/>`+W('M214 418 C250 396 350 396 386 418 C362 438 334 444 300 444 C266 444 238 438 214 418 Z','#f7f6f0')+`<circle cx="300" cy="285" r="70" fill="#efb03a"/><ellipse cx="300" cy="217" rx="11" ry="4" fill="#fff"/>`,
-    ink:P(EGG)+P(EGG,`${EGGIN} stroke-dasharray="4 4" stroke-width="1.2"`)+P('M214 418 C250 396 350 396 386 418')+`<ellipse cx="300" cy="285" rx="112" ry="138" stroke-width="1.1"/><circle cx="300" cy="285" r="70"/><ellipse cx="300" cy="217" rx="11" ry="4" stroke-width="1"/>`+
-      P('M296 215 C288 200 304 186 296 172 C288 158 304 146 296 132 M304 215 C296 200 312 186 304 172 C296 158 312 146 304 134')+P('M296 355 C304 370 288 384 296 398 C304 410 290 418 296 426 M304 355 C312 370 296 384 304 398 C312 410 298 418 304 426'),
-    fine:`<g stroke="#9a5d0a">${rings}</g>`+P('M300 285 C296 262 304 242 300 222','stroke="#fff" stroke-width="4" opacity=".8"')})+scale(67,'1 cm');
-}
+/* The egg plates are image files: images/anatomy/egg-outside.webp and egg-cross-section.webp (1184 x 1024).
+   They are placed over the whole 600 x 520 plate, so pin positions below are in plate units. */
+const plateImg=src=>`<image href="${src}" x="0" y="0" width="600" height="520" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>`;
+function eggOuter(){return plateImg('images/anatomy/egg-outside.webp')+scale(64,'1 cm');}
+function eggInner(){return plateImg('images/anatomy/egg-cross-section.webp')+scale(82,'1 cm');}
 function embryoOuter(){
   const r=rng(21),eid='egc'+(++UID);let v='';
   function br(x,y,a,len,d){if(d>4||len<8)return;const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;v+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} Q${((x+x2)/2+(r()-.5)*10).toFixed(1)} ${((y+y2)/2+(r()-.5)*10).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="${(2.4-d*.45).toFixed(1)}"/>`;br(x2,y2,a+(r()*.7+.15),len*.72,d+1);br(x2,y2,a-(r()*.7+.15),len*.72,d+1);}
@@ -1077,19 +1062,19 @@ const rooOuter=()=>drawHen(BREEDS[2],'rooster')+scale(100,'10 cm');
 const STAGES={
   egg:{name:'Fresh egg',cap:'fig. 1 · Brown egg, freshly laid',kv:[['58 g','typical mass'],['37.5 °C','to incubate'],['21 days','until hatch']],
     outer:{draw:eggOuter,parts:[
-      {n:'Shell',t:'calcium carbonate',a:[186,262],p:[104,238],d:'About 95% calcium carbonate. A hen moves roughly 2 g of calcium into each shell, and some of it comes from a special reserve inside her own bones.'},
-      {n:'Pores',t:'7,000–17,000 per egg',a:[438,218],p:[505,124],d:'Thousands of tiny pores let oxygen in and carbon dioxide and water vapor out. A developing chick breathes through the shell for three weeks.'},
-      {n:'Cuticle',t:'the "bloom"',a:[322,94],p:[366,44],d:'A thin protein coat over the shell that seals the pores against bacteria. Washing eggs strips it off, which is why washed eggs need refrigeration.'},
+      {n:'Shell',t:'calcium carbonate',a:[168,262],p:[96,238],d:'About 95% calcium carbonate. A hen moves roughly 2 g of calcium into each shell, and some of it comes from a special reserve inside her own bones.'},
+      {n:'Pores',t:'7,000–17,000 per egg',a:[352,170],p:[470,112],d:'Thousands of tiny pores let oxygen in and carbon dioxide and water vapor out. A developing chick breathes through the shell for three weeks.'},
+      {n:'Cuticle',t:'the "bloom"',a:[318,64],p:[366,30],d:'A thin protein coat over the shell that seals the pores against bacteria. Washing eggs strips it off, which is why washed eggs need refrigeration.'},
       {n:'Shell color',t:'protoporphyrin',a:[262,356],p:[150,412],d:'Brown pigment is painted on in the last hours inside the shell gland. Color depends on breed. Inside, brown and white eggs are the same.'},
-      {n:'Blunt end',t:'air cell side',a:[300,446],p:[392,492],d:'The air cell forms here as the egg cools after laying. Store eggs blunt end up so the yolk stays centered and away from the air.'}]},
+      {n:'Blunt end',t:'air cell side',a:[300,460],p:[392,496],d:'The air cell forms here as the egg cools after laying. Store eggs blunt end up so the yolk stays centered and away from the air.'}]},
     inner:{draw:eggInner,parts:[
-      {n:'Shell membranes',t:'two keratin layers',a:[156,250],p:[92,222],d:'Two thin membranes line the shell. They stop bacteria and hold the egg together, then split apart at the blunt end to form the air cell.'},
-      {n:'Air cell',t:'first breath',a:[300,428],p:[392,494],d:'On day 19 or 20 the chick pokes its beak into this pocket and takes its first breath of air, before it ever cracks the shell.'},
-      {n:'Thin albumen',t:'outer white',a:[176,330],p:[96,362],d:'The runny outer white. It cushions the yolk and holds most of the egg\'s water.'},
-      {n:'Thick albumen',t:'inner white',a:[252,392],p:[158,450],d:'A firmer gel around the yolk, rich in protein and antibacterial enzymes such as lysozyme. It thins as an egg ages, so fresh eggs fry up tall.'},
-      {n:'Chalazae',t:'yolk anchors',a:[300,172],p:[380,128],d:'Twisted cords of protein that hold the yolk in the middle, like a hammock. The yolk can spin so the germinal disc always floats to the top.'},
-      {n:'Germinal disc',t:'blastoderm',a:[300,217],p:[226,146],d:'The small white spot where an embryo begins. In a fertilized egg it already holds tens of thousands of cells when the egg is laid.'},
-      {n:'Yolk',t:'vitellus',a:[338,300],p:[500,300],d:'Fat, protein and vitamins for the whole incubation. It is laid down in daily rings of light and dark yolk, a bit like tree rings.'}]}},
+      {n:'Shell membranes',t:'two keratin layers',a:[133,253],p:[60,222],d:'Two thin membranes line the shell. They stop bacteria and hold the egg together, then split apart at the blunt end to form the air cell.'},
+      {n:'Air cell',t:'first breath',a:[284,446],p:[440,500],d:'On day 19 or 20 the chick pokes its beak into this pocket and takes its first breath of air, before it ever cracks the shell.'},
+      {n:'Thin albumen',t:'outer white',a:[150,350],p:[60,390],d:'The runny outer white. It cushions the yolk and holds most of the egg\'s water.'},
+      {n:'Thick albumen',t:'inner white',a:[212,150],p:[60,150],d:'A firmer gel around the yolk, rich in protein and antibacterial enzymes such as lysozyme. It thins as an egg ages, so fresh eggs fry up tall.'},
+      {n:'Chalazae',t:'yolk anchors',a:[294,122],p:[400,70],d:'Twisted cords of protein that hold the yolk in the middle, like a hammock. The yolk can spin so the germinal disc always floats to the top.'},
+      {n:'Germinal disc',t:'blastoderm',a:[246,203],p:[190,40],d:'The small white spot where an embryo begins. In a fertilized egg it already holds tens of thousands of cells when the egg is laid.'},
+      {n:'Yolk',t:'vitellus',a:[329,304],p:[500,300],d:'Fat, protein and vitamins for the whole incubation. It is laid down in daily rings of light and dark yolk, a bit like tree rings.'}]}},
   embryo:{name:'Embryo, day 14',cap:'fig. 2 · Incubated egg, day 14',kv:[['Day 14','of 21'],['Day 2','first heartbeat'],['~12%','egg mass lost as water by hatch']],
     outer:{draw:embryoOuter,parts:[
       {n:'Candling',t:'shining a light through',a:[360,180],p:[470,130],d:'Hold an egg to a bright light in the dark and the inside glows. Farmers have checked eggs this way for centuries to see which ones are developing.'},
