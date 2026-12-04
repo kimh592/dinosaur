@@ -262,32 +262,140 @@ a{color:inherit}
 @media (max-width:860px){.quiz{grid-template-columns:minmax(0,1fr)}}
 
 /* relationships */
-.rel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
-.web{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.web svg{display:block;width:100%;height:auto}
-.web .edge{stroke:var(--line);stroke-width:1.5;transition:stroke .2s,opacity .3s}
-.web .edge.on{stroke:var(--accent);stroke-width:2.5}
-.web .elabel{fill:var(--muted);font-family:var(--f-body);font-size:11px;text-anchor:middle;transition:opacity .3s}
-.web .node{cursor:pointer;transition:opacity .3s}
-.web .node circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;transition:fill .2s}
-.web .node.human circle{fill:var(--soft)}
-.web .node text{fill:var(--ink);font-family:var(--f-display);font-weight:700;font-size:13px;text-anchor:middle;pointer-events:none}
-.web .node .ic{font-family:var(--f-mono);font-size:10px;fill:var(--muted);font-weight:400;letter-spacing:.06em}
-.web .node.on circle{fill:var(--accent);stroke:var(--accent)}
-.web .node.on text{fill:#fff}
-.web .node:focus{outline:none}
-.web .node:focus circle{stroke-width:3}
-.web .dim{opacity:.18}
-.web .center circle{fill:var(--ink)}
-.web .center text{fill:var(--bg);font-family:var(--f-display);font-weight:800;font-size:18px;text-anchor:middle}
-.web .side{fill:var(--muted);font-family:var(--f-mono);font-size:11px;letter-spacing:.1em}
 .relcard{display:grid;gap:12px}
 .relcard h3{font-size:30px;font-weight:800}
 .relcard .big{font-family:var(--f-display);font-size:48px;font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--accent)}
 .relcard .bigl{font-size:13px;color:var(--muted)}
 .relcard p{opacity:.88}
 .relcard .src{font-size:12px;color:var(--muted)}
-@media (max-width:860px){.rel{grid-template-columns:minmax(0,1fr)}}
+/* relationships: Hazel's web, a 3D crafting game (shares the Timeline game's look) */
+#craftgame{--gd-paper:#f4f2e9;--gd-edge:#d3d1c5;--gd-ink:#2a2926;--gd-red:#b5412e;--gd-note:#3d5d79;--gd-rule:rgba(61,93,121,.09);--hud:rgba(16,18,20,.6)}
+#craftgame .game{box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 30px -18px rgba(40,30,10,.45)}
+#craftgame .g-note .g-nt,#craftgame .g-card .g-nt{color:var(--gd-note);opacity:1}
+#craftgame .g-card .btn{background:var(--gd-ink);color:var(--gd-paper)}
+#craftgame .gd-list{list-style:none;margin:16px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 16px}
+#craftgame .gd-list li{display:grid;grid-template-columns:18px 52px 1fr;gap:8px;align-items:baseline;padding:6px 8px;border-radius:8px;font-size:14px}
+#craftgame .gd-list li i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--muted);align-self:center}
+#craftgame .gd-list time{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#craftgame .gd-list li[data-st="now"]{background:var(--soft);font-weight:600}
+#craftgame .gd-list li[data-st="now"] i{border-color:var(--accent);background:var(--accent)}
+#craftgame .gd-list li[data-st="done"] i{border-color:var(--ochre);background:var(--ochre)}
+#craftgame .gd-list li[data-st="done"] span{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+#craftgame .game [hidden],#craftgame .g-log [hidden]{display:none!important}
+#craftgame .game{position:relative;width:100%;aspect-ratio:16/10;max-height:82vh;border-radius:18px;overflow:hidden;background:linear-gradient(#151b33,#2b2f55 60%,#3b4a2e);color:#fff;outline:none;user-select:none;-webkit-user-select:none}
+#craftgame .game canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#craftgame .game:fullscreen{aspect-ratio:auto;max-height:none;width:100%;height:100%;border-radius:0}
+#craftgame .g-hud{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:12px;pointer-events:none}
+#craftgame .g-hud>*{pointer-events:auto}
+#craftgame .g-time,#craftgame .g-task,#craftgame .g-btns button,#craftgame .g-prompt,#craftgame .g-alert,#craftgame .g-bubble{background:var(--hud);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:12px}
+#craftgame .g-time{padding:8px 12px;display:grid;line-height:1.1}
+#craftgame .g-time b{font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#craftgame .g-time span,#craftgame .g-task span{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+#craftgame .g-task{justify-self:center;padding:8px 14px;display:grid;gap:2px;max-width:420px;min-width:0;text-align:center}
+#craftgame .g-task b{font-size:1.02rem;font-weight:600}
+#craftgame .g-task small{font-size:.82rem;opacity:.85}
+#craftgame .g-prog{height:6px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden;margin-top:5px;position:relative}
+#craftgame .g-prog i{display:block;height:100%;width:0;background:#ffd34d;border-radius:9px;transition:width .12s}
+#craftgame .g-prog[data-l]:not([data-l=""]){height:16px}
+#craftgame .g-prog::after{content:attr(data-l);position:absolute;inset:0;font-family:var(--f-mono);font-size:.62rem;line-height:16px;color:#fff;text-shadow:0 1px 2px #000}
+#craftgame .g-btns{display:flex;gap:6px}
+#craftgame .g-btns button{border:0;color:#fff;padding:8px 12px;cursor:pointer;font-size:.85rem}
+#craftgame .g-btns button:hover{background:rgba(16,18,20,.8)}
+#craftgame .g-prompt{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 16px;font-weight:600;font-size:.95rem;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+#craftgame .game.touching .g-prompt{bottom:140px}
+#craftgame .g-alert{position:absolute;left:50%;top:96px;transform:translateX(-50%);padding:10px 16px;font-weight:600;text-align:center;max-width:calc(100% - 24px)}
+#craftgame .g-alert.danger{background:rgba(170,40,25,.85);animation:pulse 1s infinite}
+#craftgame .g-alert.safe{background:rgba(35,110,65,.85)}
+#craftgame .g-bubble{position:absolute;left:0;top:0;padding:6px 12px;font-family:var(--f-display);font-weight:800;font-size:1rem;background:#fffdf6;color:#2f251c;border-radius:14px;pointer-events:none;white-space:nowrap}
+#craftgame .g-bubble::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fffdf6}
+#craftgame .g-note{position:absolute;right:12px;top:96px;width:min(300px,calc(100% - 24px));background:var(--gd-paper);color:var(--gd-ink);border:1px solid var(--gd-edge);border-radius:6px;padding:12px 14px 14px;box-shadow:0 10px 26px rgba(0,0,0,.35);display:grid;gap:4px;
+  background-image:linear-gradient(var(--gd-rule) 1px,transparent 1px);background-size:100% 20px;animation:noteIn .4s ease both}
+#craftgame .g-note b{font-family:var(--f-display);font-size:1.15rem;font-weight:800;line-height:1.2}
+#craftgame .g-note p{margin:0;font-size:.86rem;line-height:1.45}
+#craftgame .g-nt{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+#craftgame .g-x{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--gd-ink);font-size:1.2rem;cursor:pointer;line-height:1;padding:4px}
+#craftgame .g-over{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(10,12,20,.42)}
+#craftgame .g-card{background:var(--gd-paper);color:var(--gd-ink);border:1px solid var(--gd-edge);border-radius:8px;padding:clamp(18px,3vw,28px);max-width:440px;width:100%;display:grid;gap:10px;box-shadow:0 18px 40px rgba(0,0,0,.4);
+  background-image:linear-gradient(var(--gd-rule) 1px,transparent 1px);background-size:100% 22px}
+#craftgame .g-card h3{font-family:var(--f-display);font-weight:800;font-size:2rem;letter-spacing:-.015em;line-height:1.1;margin:0}
+#craftgame .g-card p{margin:0;font-size:.93rem;line-height:1.5}
+#craftgame .g-card .btn.primary{background:var(--gd-ink);color:var(--gd-paper);border-color:var(--gd-ink);justify-self:start}
+#craftgame .g-keys{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.84rem}
+#craftgame kbd{font-family:var(--f-mono);font-size:.72rem;border:1px solid var(--gd-edge);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:#fffdf6}
+#craftgame .g-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:1px;background:var(--gd-edge);border:1px solid var(--gd-edge);border-radius:6px;overflow:hidden}
+#craftgame .g-stats div{background:var(--gd-paper);padding:8px 10px;display:grid}
+#craftgame .g-stats b{font-size:1.1rem;font-variant-numeric:tabular-nums;color:var(--gd-red)}
+#craftgame .g-stats b span{color:var(--gd-edge)}
+#craftgame .g-stats small{font-family:var(--f-mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+#craftgame .g-touch{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 16px 16px;pointer-events:none}
+#craftgame .g-joy{width:112px;height:112px;border-radius:50%;background:rgba(16,18,20,.35);border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;pointer-events:auto;touch-action:none}
+#craftgame .g-joy i{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.85)}
+#craftgame .g-act{width:84px;height:84px;border-radius:50%;border:0;background:#ffd34d;color:#2f251c;font-weight:700;pointer-events:auto;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#craftgame .g-act:active{transform:scale(.94)}
+#craftgame .game.paused::after{content:"Paused";position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,12,20,.45);font-size:1.4rem;font-weight:600;pointer-events:none}
+@media (max-width:640px){
+#craftgame .game{aspect-ratio:3/4}
+#craftgame .g-hud{grid-template-columns:auto 1fr;padding:8px}
+#craftgame .g-task{grid-column:1/-1;grid-row:2;justify-self:stretch}
+#craftgame .g-btns{justify-self:end}
+#craftgame .g-alert,#craftgame .g-note{top:150px}
+#craftgame .g-note{right:8px}
+}
+#craftgame .game{aspect-ratio:auto;min-height:560px;display:flex;flex-direction:column;background:linear-gradient(#8fc3dc,#cfe6ee)}
+#craftgame .cg-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#craftgame .cg-cloud{position:absolute;left:-160px;width:120px;height:34px;border-radius:999px;background:#fff;opacity:.9;animation:cgcloud linear infinite}
+#craftgame .cg-cloud::before{content:"";position:absolute;left:24px;top:-18px;width:56px;height:44px;border-radius:50%;background:#fff}
+#craftgame .cg-cloud.s{transform:scale(.7)}
+@keyframes cgcloud{to{left:calc(100% + 160px)}}
+#craftgame .cg-hill{position:absolute;left:-15%;right:-15%;bottom:-62%;height:100%;border-radius:50%;background:#8bbb52;box-shadow:inset 0 14px 0 #93c25a}
+#craftgame .g-hud{z-index:3}
+#craftgame .g-btns{margin-left:auto}
+#craftgame .cg-stage{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:84px 16px 20px;text-align:center}
+#craftgame .cg-q{margin:0;font-family:var(--f-display);font-weight:800;font-size:1.25rem;color:#1f3340}
+#craftgame .cg-eq{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--hud);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;color:#fff;position:relative}
+#craftgame .cg-eq>i{font-style:normal;font-family:var(--f-display);font-weight:900;font-size:2.4rem;line-height:1;opacity:.9;width:24px;text-align:center}
+#craftgame .cg-eq>i.lock{position:absolute;width:auto;left:84px;top:10px;font-size:15px;opacity:1}
+#craftgame .cg-eq .t{width:100px;height:96px;border-radius:14px;border:3px dashed rgba(255,255,255,.4);display:grid;place-items:center;align-content:center;gap:4px;transition:transform .15s,background .15s,border-color .15s}
+#craftgame .cg-eq .t b{font-size:42px;line-height:1;font-weight:700}
+#craftgame .cg-eq .t.q b{opacity:.55;font-family:var(--f-display)}
+#craftgame .cg-eq .t small{font-size:.74rem;opacity:.9;max-width:94px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#craftgame .cg-eq .t.on{border-style:solid;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
+#craftgame .cg-eq .t.hen{border-color:#ffd34d;background:rgba(255,211,77,.18);cursor:default}
+#craftgame .cg-eq.nudge .t.hen{animation:cgno .4s}
+#craftgame .cg-eq.over .t.slot{border-color:#ffd34d;background:rgba(255,211,77,.25);transform:scale(1.08)}
+#craftgame .cg-eq.win .t.slot{animation:cgpop .4s}
+#craftgame .cg-eq.win .t.r{background:#ffd34d;border:3px solid #ffd34d;color:#2f251c;animation:cgpop .5s .1s both}
+#craftgame .cg-eq.old .t.r{border-color:#ffd34d}
+@keyframes cgpop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes cgno{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#craftgame .cg-res{min-height:150px;max-width:440px;display:grid;justify-items:center;align-content:start;gap:2px}
+#craftgame .cg-res p{margin:0}
+#craftgame .cg-tip{color:#1f3340;opacity:.8;font-size:.95rem}
+#craftgame .cg-cap{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#1f3340;opacity:.75}
+#craftgame .cg-cap.new{color:#8c2a1c;opacity:1}
+#craftgame .cg-head{font-family:var(--f-display);font-weight:800;font-size:1.2rem;color:#1f3340}
+#craftgame .cg-big{font-family:var(--f-display);font-weight:900;font-size:2.4rem;line-height:1.05;color:var(--gd-red,#b5412e)}
+#craftgame .cg-bl{font-size:.88rem;color:#1f3340;opacity:.85}
+#craftgame .cg-more{all:unset;cursor:pointer;margin-top:6px;font-size:.82rem;font-weight:600;color:#1f3340;text-decoration:underline;text-underline-offset:3px}
+#craftgame .cg-more:focus-visible{outline:2px solid #1f3340;outline-offset:2px}
+#craftgame .cg-bar{position:relative;align-self:center;margin:0 12px 14px;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:6px;background:var(--hud);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:14px;max-width:calc(100% - 24px)}
+.cg-slot{all:unset;box-sizing:border-box;position:relative;flex:none;width:66px;height:66px;border-radius:10px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);display:grid;place-items:center;align-content:center;gap:3px;cursor:grab;color:#fff;text-align:center;touch-action:none;transition:transform .12s,background .12s,border-color .12s,opacity .12s}
+.cg-slot:hover{background:rgba(255,255,255,.16)}
+.cg-slot:focus-visible{outline:2px solid #ffd34d;outline-offset:1px}
+.cg-slot .em{font-size:26px;line-height:1}
+.cg-slot small{font-size:.62rem;line-height:1.05;opacity:.9;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cg-slot.sel{border-color:#ffd34d;background:rgba(255,211,77,.2)}
+.cg-slot.tied::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:3px;border-radius:2px;background:#e0533b}
+.cg-slot.hint{animation:cghint 1s ease-in-out 3}
+.cg-slot.lift{opacity:.35}
+.cg-ghost{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;background:rgba(47,37,28,.85);border-color:#ffd34d;box-shadow:0 14px 26px rgba(0,0,0,.3);cursor:grabbing}
+@keyframes cghint{50%{transform:translateY(-5px);box-shadow:0 0 0 4px rgba(255,211,77,.6)}}
+@media (max-width:640px){#craftgame .game{min-height:0}#craftgame .cg-stage{padding:76px 10px 14px;gap:12px}#craftgame .cg-q{font-size:1.05rem}#craftgame .cg-eq{gap:6px;padding:10px}#craftgame .cg-eq>i{font-size:1.7rem;width:16px}#craftgame .cg-eq .t{width:76px;height:76px}#craftgame .cg-eq .t b{font-size:32px}#craftgame .cg-eq .t small{font-size:.66rem;max-width:70px}#craftgame .cg-eq>i.lock{left:64px;top:6px;font-size:12px}#craftgame .cg-big{font-size:2rem}#craftgame .cg-res{min-height:140px}.cg-slot{width:49px;height:56px}#craftgame .cg-bar{gap:4px;padding:5px}.cg-slot .em{font-size:23px}#craftgame .cg-q{min-height:2.6em;display:grid;place-items:center}#craftgame .cg-bar{margin:0 8px 10px;max-width:calc(100% - 16px)}}
+.cg-under{display:grid;gap:10px;margin-top:20px}
+.cg-under .tools{display:flex;justify-content:flex-end}
+.cg-under .tools button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer}
+.craftcard .em{font-size:44px;line-height:1}
+.craftcard .recipe{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
 footer{padding-block:32px 56px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
@@ -589,18 +697,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="head">
       <p class="mono">p. 5 · Relationships</p>
       <h2>Tangled up <em>with everything.</em></h2>
-      <p class="lede">Chickens shape soil, forests, disease and climate, and humans have shaped every part of the chicken. Tap a node to follow a thread.</p>
+      <p class="lede">Chickens shape soil, forests, disease and climate, and humans have shaped every part of the chicken. Combine things to uncover each thread.</p>
     </div>
-    <div class="controls">
-      <div class="seg" role="group" aria-label="Filter relationships" id="relSeg">
-        <button type="button" data-f="all" aria-pressed="true">All</button>
-        <button type="button" data-f="env" aria-pressed="false">Environment</button>
-        <button type="button" data-f="human" aria-pressed="false">Humans</button>
+    <div class="sub" style="margin-top:0"><p class="mono">Hazel's web</p><h3>Bring the world to the chicken</h3><p>Hazel the chicken is always the first number in the equation. Add something to her and see what it equals: one of the threads that ties chickens to the world. Can you solve all 11?</p></div>
+    <div id="craftgame">
+    <div class="game" id="cg" tabindex="-1">
+      <div class="cg-sky" aria-hidden="true"><div class="cg-cloud" style="top:16%;animation-duration:70s"></div><div class="cg-cloud s" style="top:34%;animation-duration:95s;animation-delay:-40s"></div><div class="cg-cloud" style="top:9%;animation-duration:120s;animation-delay:-80s"></div><div class="cg-hill"></div></div>
+      <div class="g-hud">
+        <div class="g-time"><b id="cgCount">0 / 11</b><span>Threads found</span></div>
+        <div class="g-btns"><button id="cgHintBtn">Hint</button><button id="cgFs" aria-label="Full screen">⤢</button></div>
       </div>
+      <div class="cg-stage">
+        <p class="cg-q" id="cgQ" aria-live="polite">What is Hazel tied to?</p>
+        <div class="cg-eq" id="cgEq" role="img"></div>
+        <div class="cg-res" id="cgRes" aria-live="polite"></div>
+      </div>
+      <div class="cg-bar" id="cgBar" role="toolbar" aria-label="Things to add to Hazel"></div>
+      <div class="g-over" id="cgStart"><div class="g-card"><span class="g-nt">Hazel's web · 11 threads to find</span><h3>Hazel's Web</h3><p>Everything a chicken touches is tied to it by a thread. Hazel is already in the equation. Add one thing to her and see what it equals.</p>
+        <ul class="g-keys"><li><b>🐔 Hazel + ? = ?</b></li><li>Drag a thing from the tray into the empty box, or just tap it</li><li>Find all 11 threads</li></ul>
+        <button class="btn primary" id="cgGo">Start</button></div></div>
+      <div class="g-over" id="cgEnd" hidden><div class="g-card"></div></div>
     </div>
-    <div class="rel">
-      <div class="web"><svg id="web" viewBox="0 0 640 560" role="img" aria-label="Relationship web"></svg></div>
-      <div class="card relcard" id="relcard" aria-live="polite"></div>
+    <div class="cg-under">
+      <div class="card relcard craftcard" id="cgCard" aria-live="polite"></div>
+      <div class="tools"><button type="button" id="cgReset">Start over</button></div>
+    </div>
     </div>
     <div class="nextpage"><span class="mono">Back to</span><a href="#home">Contents →</a></div>
   </div>
@@ -1664,26 +1785,79 @@ const REL=[
   {id:'culture',side:'human',n:'Culture',ic:'SYMBOL',v:'inspires',big:'1 of 12',bl:'the Rooster is a sign of the Chinese zodiac',d:'The rooster is a symbol of France, sits on church weathervanes, and wakes the world in folk tales. Early chickens in Europe may have been sacred animals more than food.',src:'Best et al., 2022'},
   {id:'friend',side:'human',n:'Companions',ic:'BACKYARD',v:'lives with',big:'By name',bl:'chickens can learn to come when called',d:'Backyard flocks are booming. Chickens learn names, respond to clicker training and recognize individual people and birds.',src:''}
 ];
-const web=$('#web'),WC=[320,280],WR=200;
-const envs=REL.filter(r=>r.side==='env'),hums=REL.filter(r=>r.side==='human');
-envs.forEach((r,i)=>{const a=(110+i*(140/(envs.length-1)))*Math.PI/180;r.x=WC[0]+WR*Math.cos(a)*1.05;r.y=WC[1]-WR*Math.sin(a);});
-hums.forEach((r,i)=>{const a=(70-i*(140/(hums.length-1)))*Math.PI/180;r.x=WC[0]+WR*Math.cos(a)*1.05;r.y=WC[1]-WR*Math.sin(a);});
-web.innerHTML=`<text class="side" x="24" y="30">ENVIRONMENT</text><text class="side" x="616" y="30" text-anchor="end">HUMANS</text>
-${REL.map(r=>{const mx=(WC[0]+r.x)/2,my=(WC[1]+r.y)/2;return`<line class="edge" data-id="${r.id}" x1="${WC[0]}" y1="${WC[1]}" x2="${r.x.toFixed(1)}" y2="${r.y.toFixed(1)}"/><text class="elabel" data-id="${r.id}" x="${mx.toFixed(1)}" y="${(my-5).toFixed(1)}">${r.v}</text>`;}).join('')}
-<g class="center"><circle cx="${WC[0]}" cy="${WC[1]}" r="52"/><text x="${WC[0]}" y="${WC[1]}" dy=".35em">Chicken</text></g>
-${REL.map(r=>`<g class="node ${r.side}" data-id="${r.id}" tabindex="0" role="button" aria-label="${r.n}"><circle cx="${r.x.toFixed(1)}" cy="${r.y.toFixed(1)}" r="38"/><text x="${r.x.toFixed(1)}" y="${(r.y-3).toFixed(1)}">${r.n}</text><text class="ic" x="${r.x.toFixed(1)}" y="${(r.y+13).toFixed(1)}">${r.ic}</text></g>`).join('')}`;
-let relSel='breed',relF='all';
-function renderRel(){
-  const r=REL.find(x=>x.id===relSel);
-  web.querySelectorAll('.node').forEach(g=>{g.classList.toggle('on',g.dataset.id===relSel);g.classList.toggle('dim',relF!=='all'&&!g.classList.contains(relF));});
-  web.querySelectorAll('.edge,.elabel').forEach(l=>{const rr=REL.find(x=>x.id===l.dataset.id);l.classList.toggle('on',l.dataset.id===relSel);l.classList.toggle('dim',relF!=='all'&&rr.side!==relF);});
-  $('#relcard').innerHTML=`<p class="mono">${r.side==='env'?'Environment':'Humans'} · chicken ${r.v} ${r.n.toLowerCase()}</p><h3>${r.n}</h3><div><div class="big">${r.big}</div><p class="bigl">${r.bl}</p></div><p>${r.d}</p>${r.src?`<p class="src">Source: ${r.src}</p>`:''}`;
-}
-web.addEventListener('click',e=>{const g=e.target.closest('.node');if(g){relSel=g.dataset.id;renderRel();}});
-web.addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();relSel=g.dataset.id;renderRel();}});
-$('#relSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;relF=b.dataset.f;document.querySelectorAll('#relSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const cur=REL.find(x=>x.id===relSel);if(relF!=='all'&&cur.side!==relF)relSel=(relF==='env'?envs:hums)[0].id;renderRel();});
-renderRel();
+
+/* ---------- relationships: Hazel's web (equation game) ---------- */
+const craftGame=(function(){
+  const host=$('#cg');if(!host)return{show(){},hide(){}};
+  /* Hazel is always the first term. Each of these, added to Hazel, reveals one thread from REL. */
+  const EL=[['bug','Bug','🐛','insects'],['cook','Cook','🧑‍🍳','food'],['forest','Forest','🌳','jungle'],['lab','Lab','🧪','science'],['fox','Fox','🦊','pred'],['kid','Kid','🧒','friend'],['dirt','Dirt','🟫','soil'],['farmer','Farmer','🧑‍🌾','breed'],['germ','Germ','🦠','disease'],['artist','Artist','🎨','culture'],['crops','Cropland','🌾','climate']];
+  const TEM={jungle:'🐓',soil:'🌱',insects:'🐞',pred:'🦅',disease:'🧫',climate:'🌍',food:'🍳',breed:'🧬',science:'🔬',culture:'🎭',friend:'🏡'};
+  const el=id=>{const e=EL.find(x=>x[0]===id);return e&&{id:e[0],n:e[1],em:e[2],tid:e[3]};};
+  const thread=tid=>REL.find(r=>r.id===tid);
+  const srcOf=tid=>el(EL.find(x=>x[3]===tid)[0]);
+  const SAVE='gallus-web-v2';
+  let found=[];try{found=JSON.parse(localStorage.getItem(SAVE)||'[]').filter(id=>TEM[id]);}catch(e){found=[];}
+  const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(found));}catch(e){}};
+  const ui={count:$('#cgCount'),q:$('#cgQ'),eq:$('#cgEq'),res:$('#cgRes'),bar:$('#cgBar'),start:$('#cgStart'),end:$('#cgEnd'),go:$('#cgGo'),hintBtn:$('#cgHintBtn'),fs:$('#cgFs'),card:$('#cgCard'),reset:$('#cgReset')};
+  let picked=null,hintId=null,started=false,drag=null,overSlot=false;
+
+  /* ---- the equation: [Hazel 🔒] + [ ? ] = [ ? ] ---- */
+  const tile=(em,n,cls)=>`<span class="t${cls}"><b>${em}</b><small>${n}</small></span>`;
+  function renderEq(state){
+    const e=picked&&el(picked),r=e&&thread(e.tid);
+    ui.eq.className='cg-eq'+(state?' '+state:'')+(overSlot?' over':'');
+    ui.eq.innerHTML=tile('🐔','Hazel',' on hen" title="Hazel is locked in place')+'<i class="lock" aria-hidden="true">🔒</i>'+
+      '<i>+</i>'+(e?tile(e.em,e.n,' on slot'):tile('?','drop here',' q slot'))+
+      '<i>=</i>'+(r?tile(TEM[r.id],r.n,' on r'):tile('?','&nbsp;',' q r'));
+    ui.eq.setAttribute('aria-label',e?`Hazel plus ${e.n} equals ${r.n}`:'Hazel plus something equals ?');}
+  function renderRes(tid,isNew){
+    if(!tid){ui.res.innerHTML=`<p class="cg-tip">${found.length?'Pick another thing from the tray.':'Drag a thing from the tray into the empty box, or tap it.'}</p>`;return;}
+    const r=thread(tid);
+    ui.res.innerHTML=`<p class="cg-cap${isNew?' new':''}">${isNew?'New thread':'Already found'} · ${r.side==='env'?'Environment':'Humans'}</p><p class="cg-head">The chicken ${r.v} ${r.n.toLowerCase()}.</p><div class="cg-big">${r.big}</div><p class="cg-bl">${r.bl}</p><button type="button" class="cg-more">Read the full story ↓</button>`;
+    ui.res.querySelector('.cg-more').onclick=()=>ui.card.scrollIntoView({behavior:'smooth',block:'center'});}
+  function renderBar(){
+    ui.bar.innerHTML=EL.map(([id,n,em,tid])=>{const got=found.includes(tid);return`<button type="button" class="cg-slot${picked===id?' sel':''}${got?' tied':''}${hintId===id?' hint':''}" data-id="${id}" aria-pressed="${picked===id}" aria-label="${n}${got?', thread found':''}"><span class="em" aria-hidden="true">${em}</span><small>${n}</small></button>`;}).join('');}
+  function showCard(tid,isNew){
+    if(!tid){ui.card.innerHTML=`<p class="mono">Field notebook</p><h3>Nothing found yet</h3><p>Each thread you find in the game is written up here in full, with its source. Tap a thing in the tray again any time to reread it.</p>`;return;}
+    const r=thread(tid),s=srcOf(tid);
+    ui.card.innerHTML=`<p class="mono">${isNew?'New thread':'Thread'} · ${r.side==='env'?'Environment':'Humans'}</p><div class="em" aria-hidden="true">${TEM[tid]}</div><h3>${r.n}</h3><p class="recipe">🐔 Hazel + ${s.em} ${s.n} = ${TEM[tid]} ${r.n}</p><p><b>The chicken ${r.v} ${r.n.toLowerCase()}.</b></p><div><div class="big">${r.big}</div><p class="bigl">${r.bl}</p></div><p>${r.d}</p>${r.src?`<p class="src">Source: ${r.src}</p>`:''}`;}
+  function renderThreads(){ui.count.textContent=`${found.length} / ${REL.length}`;}
+
+  /* ---- solving ---- */
+  function choose(id){if(!started)return;const e=el(id);if(!e)return;picked=id;hintId=null;
+    const isNew=!found.includes(e.tid);if(isNew){found.push(e.tid);save();}
+    renderEq(isNew?'win':'old');renderRes(e.tid,isNew);showCard(e.tid,isNew);renderBar();renderThreads();
+    const left=REL.length-found.length;
+    ui.q.textContent=left?(isNew?`${left} still hidden. What else is Hazel tied to?`:'You found this one already. Try another.'):'Every thread found!';
+    if(isNew&&!left)setTimeout(finish,1800);}
+  function hint(){const e=EL.find(x=>!found.includes(x[3]));if(!e){ui.q.textContent='Every thread is found.';return;}
+    hintId=e[0];ui.q.textContent=`Hint: try the ${e[1]}.`;renderBar();}
+  function finish(){const env=REL.filter(r=>r.side==='env').length,hum=REL.length-env;
+    ui.end.querySelector('.g-card').innerHTML=`<span class="g-nt">Hazel's web · complete</span><h3>Every thread found.</h3><p>You solved all ${REL.length}: ${env} with the environment and ${hum} with people. One bird, tangled up with everything.</p><p>Tap any thing in the tray to read its thread again.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="cgKeep">Keep exploring</button><button class="btn" id="cgAgain" style="background:none;color:var(--gd-ink);border:1px solid var(--gd-edge)">Start over</button></div>`;
+    ui.end.hidden=false;$('#cgKeep').onclick=()=>{ui.end.hidden=true;};$('#cgAgain').onclick=()=>{ui.end.hidden=true;resetAll();};}
+  function resetAll(){found=[];save();picked=null;hintId=null;ui.q.textContent='What is Hazel tied to?';renderEq();renderRes(null);renderBar();renderThreads();showCard(null);}
+
+  /* ---- drag a tile from the tray into the empty box (tapping works too) ---- */
+  const slotRect=()=>{const s=ui.eq.querySelector('.slot').getBoundingClientRect(),p=28;return{l:s.left-p,r:s.right+p,t:s.top-p,b:s.bottom+p};};
+  ui.bar.addEventListener('pointerdown',e=>{const b=e.target.closest('.cg-slot');if(!b||!started||e.button>0)return;drag={id:b.dataset.id,x:e.clientX,y:e.clientY,on:false,ghost:null,src:b};});
+  window.addEventListener('pointermove',e=>{if(!drag)return;
+    if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;drag.on=true;const g=drag.src.cloneNode(true);g.className='cg-slot cg-ghost';document.body.appendChild(g);drag.ghost=g;drag.src.classList.add('lift');}
+    e.preventDefault();drag.ghost.style.transform=`translate(${e.clientX-30}px,${e.clientY-30}px) rotate(-6deg)`;
+    const r=slotRect(),o=e.clientX>r.l&&e.clientX<r.r&&e.clientY>r.t&&e.clientY<r.b;if(o!==overSlot){overSlot=o;ui.eq.classList.toggle('over',o);}},{passive:false});
+  const endDrag=ok=>{if(!drag)return;const d=drag;drag=null;if(d.ghost)d.ghost.remove();d.src.classList.remove('lift');const o=overSlot;overSlot=false;ui.eq.classList.remove('over');
+    if(d.on){d.src.dataset.dragged='1';setTimeout(()=>delete d.src.dataset.dragged,50);if(ok&&o)choose(d.id);}};
+  window.addEventListener('pointerup',()=>endDrag(true));window.addEventListener('pointercancel',()=>endDrag(false));
+  ui.bar.addEventListener('click',e=>{const b=e.target.closest('.cg-slot');if(!b||b.dataset.dragged)return;choose(b.dataset.id);});
+  ui.eq.addEventListener('click',e=>{if(e.target.closest('.hen')){ui.eq.classList.remove('nudge');void ui.eq.offsetWidth;ui.eq.classList.add('nudge');ui.q.textContent='Hazel stays put. Pick what to add to her.';}});
+  ui.hintBtn.onclick=()=>{if(started)hint();};
+  ui.fs.onclick=()=>{const fe=document.fullscreenElement;try{const pr=fe?document.exitFullscreen():host.requestFullscreen();pr&&pr.catch&&pr.catch(()=>{});}catch(e){}};
+  let rT=null;ui.reset.onclick=()=>{if(!found.length)return;if(!ui.reset.dataset.sure){ui.reset.dataset.sure='1';ui.reset.textContent='Tap again to forget all';clearTimeout(rT);rT=setTimeout(()=>{delete ui.reset.dataset.sure;ui.reset.textContent='Start over';},3000);return;}
+    clearTimeout(rT);delete ui.reset.dataset.sure;ui.reset.textContent='Start over';resetAll();};
+  ui.go.onclick=()=>{started=true;ui.start.hidden=true;host.focus({preventScroll:true});};
+  if(found.length){ui.go.textContent='Continue';ui.start.querySelector('.g-nt').textContent=`Hazel's web · ${found.length} of ${REL.length} threads found`;}
+  renderEq();renderRes(null);renderBar();renderThreads();showCard(null);
+  return{show(){},hide(){endDrag(false);}};
+})();
 
 /* ---------- router ---------- */
 const VIEWS=['home','anatomy','breeds','timeline','intelligence','relationships'];
@@ -1695,6 +1869,7 @@ function route(){
   if(v==='breeds')renderGuide();
   if(v==='timeline')railUpdate();
   if(v!=='timeline')stop();
+  if(v==='relationships')craftGame.show();else craftGame.hide();
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
