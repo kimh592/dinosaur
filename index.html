@@ -359,13 +359,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="controls">
       <div class="seg" role="group" aria-label="Life stage" id="stageSeg">
         <button type="button" data-stage="egg" aria-pressed="false">Egg</button><span class="arrow" aria-hidden="true">→</span>
-        <button type="button" data-stage="embryo" aria-pressed="false">Embryo</button><span class="arrow" aria-hidden="true">→</span>
         <button type="button" data-stage="chick" aria-pressed="false">Chick</button><span class="arrow" aria-hidden="true">→</span>
         <button type="button" data-stage="chicken" aria-pressed="true">Chicken</button>
       </div>
       <div class="seg" role="group" aria-label="Layer" id="layerSeg">
         <button type="button" data-layer="outer" aria-pressed="true">Outer</button>
         <button type="button" data-layer="inner" aria-pressed="false">Inner</button>
+        <button type="button" data-layer="embryo" aria-pressed="false" hidden>Embryo</button>
       </div>
       <div class="seg" role="group" aria-label="Sex" id="sexSeg">
         <button type="button" data-sex="hen" aria-pressed="true">Hen</button>
@@ -833,125 +833,18 @@ function drawHen(b,sex){
 const f2=v=>v.toFixed(1);
 
 /* ---------- egg / embryo / chick drawings ---------- */
-const EGG='M300 70 C392 70 452 210 452 300 C452 392 388 452 300 452 C212 452 148 392 148 300 C148 210 208 70 300 70 Z';
-const EGGIN='transform="translate(300 261) scale(.955) translate(-300 -261)"';
-const EGGSHADE='M452 300 C452 392 388 452 300 452 C350 430 412 380 420 300 C425 230 404 150 362 100 C420 140 452 220 452 300 Z';
-/* The egg plates are image files: images/anatomy/egg-outside.webp and egg-cross-section.webp (1184 x 1024).
+/* Egg and chick plates are image files in images/anatomy/ (1184 x 1024).
    They are placed over the whole 600 x 520 plate, so pin positions below are in plate units. */
 const plateImg=src=>`<image href="${src}" x="0" y="0" width="600" height="520" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>`;
 function eggOuter(){return plateImg('images/anatomy/egg-outside.webp')+scale(64,'1 cm');}
 function eggInner(){return plateImg('images/anatomy/egg-cross-section.webp')+scale(82,'1 cm');}
-function embryoOuter(){
-  const r=rng(21),eid='egc'+(++UID);let v='';
-  function br(x,y,a,len,d){if(d>4||len<8)return;const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;v+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} Q${((x+x2)/2+(r()-.5)*10).toFixed(1)} ${((y+y2)/2+(r()-.5)*10).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="${(2.4-d*.45).toFixed(1)}"/>`;br(x2,y2,a+(r()*.7+.15),len*.72,d+1);br(x2,y2,a-(r()*.7+.15),len*.72,d+1);}
-  for(let i=0;i<7;i++)br(290,300,i*Math.PI*2/7+r()*.4,48,0);
-  return layer({defs:`<clipPath id="${eid}"><path d="${EGG}"/></clipPath>`,
-    wash:W(EGG,'#e2c39c')+`<g clip-path="url(#${eid})"><ellipse cx="300" cy="300" rx="190" ry="200" fill="url(#candle)"/></g>`+`<path d="M250 270 C268 240 320 246 334 280 C346 312 330 346 296 350 C262 352 238 322 250 270 Z" fill="#5b3a25" opacity=".75"/>`+W('M196 410 C240 384 360 384 404 410 C380 444 340 452 300 452 C260 452 220 444 196 410 Z','#f3ead8'),
-    hatch:W(EGGSHADE,'url(#hatch)','opacity=".5"'),
-    ink:P(EGG)+P('M196 410 C240 384 360 384 404 410','stroke-dasharray="5 4"'),
-    fine:`<g clip-path="url(#${eid})" stroke="${RED}" opacity=".9">${v}</g>`})+scale(67,'1 cm');
-}
-// day-14 embryo: one curled silhouette, translucent skin, eye pigment showing through, limbs folded
-const EMB={
-  body:'M262 236 C236 236 214 254 212 280 C211 294 215 305 223 312 L211 321 C220 324 229 323 236 319 C244 330 256 336 270 336 C290 338 300 352 298 370 C318 383 350 381 367 362 C385 342 387 312 373 290 C361 268 337 256 311 258 C300 246 284 236 262 236 Z',
-  wing:'M316 290 C332 286 346 296 345 312 C340 318 330 316 324 308 C320 302 317 296 316 290 Z',
-  leg:'M352 342 C346 358 326 366 302 364 L286 368 L288 361 L276 361 L280 355 L270 352 L284 350 C306 352 328 348 340 334 Z',
-  ear:'M266 286 C270 282 276 284 276 290 C272 292 268 291 266 286 Z'
-};
-function embryoInner(){
-  const r=rng(41);let dots='';
-  for(let i=0;i<60;i++){const t=i/60,x=290+t*80+(r()-.5)*6,y=262+Math.sin(t*2.6)*18+(r()-.5)*6+t*30;dots+=`<circle cx="${f2(x)}" cy="${f2(y)}" r=".9"/>`;}
-  const vessels=P('M262 248 C272 256 280 252 290 260 M228 270 C238 276 246 274 254 282 M300 300 C310 310 320 306 330 316 M330 280 C340 292 356 290 364 300','stroke-width=".7"');
-  return layer({
-    wash:W(EGG,'#e4c8a0')+W(EGG,'#efe3c2',EGGIN)+`<ellipse cx="300" cy="108" rx="36" ry="22" fill="#c9d9d1"/>`+W('M220 200 C230 160 300 140 360 160 C392 172 400 205 380 228 C350 214 320 220 300 222 C270 224 240 222 220 200 Z','#efb03a')+`<ellipse cx="292" cy="306" rx="104" ry="84" fill="#f6efdc"/>`+W('M196 410 C240 384 360 384 404 410 C380 444 340 452 300 452 C260 452 220 444 196 410 Z','#f7f6f0')+
-      W(EMB.body,'#ecb9a2')+W('M298 370 C318 383 350 381 367 362 C385 342 387 312 373 290 C380 330 360 366 298 370 Z','#c98a76','opacity=".55"')+W(EMB.wing,'#e2a690')+W(EMB.leg,'#e2a690')+`<ellipse cx="248" cy="272" rx="16" ry="15" fill="#4a3329" opacity=".85"/>`,
-    hatch:W('M300 352 C320 372 352 372 366 352 C370 340 372 326 370 314 C366 340 344 364 300 352 Z','url(#hatch)','opacity=".35"'),
-    ink:P(EGG)+P(EGG,`${EGGIN} stroke-dasharray="4 4" stroke-width="1.1"`)+`<ellipse cx="300" cy="108" rx="36" ry="22" stroke-width="1"/>`+P('M220 200 C230 160 300 140 360 160 C392 172 400 205 380 228 C350 214 320 220 300 222 C270 224 240 222 220 200 Z','stroke-width="1.1"')+`<ellipse cx="292" cy="306" rx="104" ry="84" stroke-width=".9" stroke-dasharray="6 3"/>`+P('M196 410 C240 384 360 384 404 410')+
-      P(EMB.body,'stroke-width="1.3"')+P(EMB.wing,'stroke-width=".9"')+P(EMB.leg,'stroke-width=".9"')+P(EMB.ear,'stroke-width=".7"')+
-      `<ellipse cx="248" cy="272" rx="16" ry="15" stroke-width=".8"/>`+P('M223 312 L230 309','stroke-width=".8"'),
-    fine:`<g fill="${INK}" stroke="none" opacity=".5">${dots}</g><g stroke="${RED}" opacity=".7">${vessels}</g>`+
-      `<g stroke="${RED}">${P('M392 250 C412 270 420 300 412 330 M400 300 C420 310 430 330 432 352 M200 300 C190 330 196 360 212 380 M206 330 C220 340 226 356 222 372','stroke-width=".9"')}</g>`,
-    top:`<path d="M356 350 C384 318 372 262 340 222" fill="none" stroke="${RED}" stroke-width="3.2" opacity=".85"/><path d="M356 350 C384 318 372 262 340 222" fill="none" stroke="#f4d0c4" stroke-width="1" opacity=".8"/>`})+scale(67,'1 cm');
-}
-// one continuous silhouette: crown, nape, back, tail tuft, rump, belly, breast, throat
-const CHICK={
-  sil:'M462 182 C458 156 432 140 406 144 C384 148 370 168 370 192 C370 208 364 220 350 226 C316 234 284 250 266 274 C258 276 248 274 243 282 C249 288 254 292 256 297 C250 330 270 368 312 386 C350 398 400 390 426 362 C448 336 452 298 440 268 C434 250 438 236 450 226 C460 218 468 206 466 194 Z',
-  upper:'M461 180 C471 181 480 186 485 192 C477 192 469 193 462 194 Z',
-  lower:'M462 194 C469 195 475 196 479 198 C472 200 466 200 461 198 Z',
-  wing:'M396 276 C370 264 336 268 318 290 L326 293 L323 300 L334 300 L333 306 L345 304 L349 310 L361 304 C377 304 393 296 398 286 Z',
-  belly:'M258 312 C268 356 304 384 344 388 C392 392 426 366 440 330 C424 362 388 376 346 374 C304 372 274 348 258 312 Z',
-  cheek:'M428 196 C440 204 452 206 462 200'
-};
-function chickOuter(){
-  const r=rng(31),cid='chc'+(++UID);let tex='';
-  const legA=rleg(326,356,322,438,'#e0a24a',{k:.7}),legB=rleg(366,356,372,434,'#d39446',{k:.7});
-  return `<path d="M262 452 C320 460 430 460 472 452" fill="none" stroke="${INK}" opacity=".3"/>`+
-    layer({ink:`<g opacity=".9">${legB.ink}</g>`+legA.ink})+
-    layer({defs:`<clipPath id="${cid}"><path d="${CHICK.sil}"/></clipPath>`,base:P(CHICK.sil),
-      wash:W(CHICK.sil,'#f0d06a')+W(CHICK.belly,'#d6a744','opacity=".5"')+W('M376 170 C392 148 430 146 450 168 C430 160 400 160 376 170 Z','#f7e08a','opacity=".7"')+W(CHICK.wing,'#e2b64c')+W(CHICK.upper,'#d79a52')+W(CHICK.lower,'#c48748'),
-      hatch:`<g clip-path="url(#${cid})">${W(CHICK.belly,'url(#hatch)','opacity=".4"')}</g>`,
-      ink:P(CHICK.sil,'stroke-width="1.3"')+P(CHICK.wing,'stroke-width="1"')+P(CHICK.upper,'stroke-width="1"')+P(CHICK.lower,'stroke-width=".9"'),
-      fine:P('M388 282 C366 276 342 278 326 288 M390 292 C370 288 348 290 334 296','stroke-width=".6"'),
-      top:`<circle cx="434" cy="177" r="5.2" fill="#3b2a1e"/><circle cx="434.4" cy="177" r="3" fill="${INK}"/><circle cx="435.8" cy="175.6" r=".9" fill="#fff" opacity=".8"/><path d="M481 188 l4.5 2.6 l-4 1.6 Z" fill="#f7f4ea" stroke="${INK}" stroke-width=".5"/>`})+scale(74,'2 cm');
-}
-function chickInner(){
-  return layer({
-    wash:W('M300 290 C330 300 345 340 335 380 C320 386 305 370 300 345 C296 325 294 305 300 290 Z','#d97a68')+W('M412 300 C404 330 380 350 350 354 C360 330 384 310 412 300 Z','#d97a68')+`<circle cx="330" cy="330" r="28" fill="#efb03a"/>`,
-    hatch:W('M300 290 C330 300 345 340 335 380 C320 386 305 370 300 345 C296 325 294 305 300 290 Z','url(#hatchR)'),
-    ink:`<g stroke-dasharray="2 5" opacity=".45" stroke-width="1.1">${P(CHICK.sil)}${P(CHICK.upper)}</g>`+
-      `<path d="M378 194 C373 168 390 148 414 146 C434 145 449 155 455 169 C448 182 440 196 431 206 C413 215 386 212 378 194 Z" fill="${PAPER}" stroke-width="1.3"/>`+
-      P('M392 156 C400 168 404 184 401 204 M410 148 C413 160 419 168 428 168','stroke-width=".8" stroke-dasharray="3 2.5"')+
-      `<ellipse cx="434" cy="180" rx="15.5" ry="14.5" fill="url(#hatch)" stroke-width="1.1"/><ellipse cx="434" cy="180" rx="15.5" ry="14.5" fill="${PAPER}" fill-opacity=".55" stroke="none"/>`+
-      Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2,b=(i+.8)/14*Math.PI*2,R=10,r2=6.8;return`<path d="M${(434+Math.cos(a)*r2).toFixed(1)} ${(180+Math.sin(a)*r2).toFixed(1)} L${(434+Math.cos(a)*R).toFixed(1)} ${(180+Math.sin(a)*R).toFixed(1)} L${(434+Math.cos(b)*R).toFixed(1)} ${(180+Math.sin(b)*R).toFixed(1)}" stroke-width=".6"/>`;}).join('')+
-      `<path d="M451 170 C461 174 472 181 484 191 C474 192 463 192 452 193 C449 186 449 177 451 170 Z" fill="${PAPER}" stroke-width="1.15"/><ellipse cx="465" cy="181" rx="5" ry="2.2" transform="rotate(25 465 181)" fill="url(#hatch)" stroke-width=".7"/>`+
-      `<path d="M480 188 q4 0 5 3 q-3 1 -5 0 Z" fill="${PAPER}" stroke-width=".8"/>`+
-      `<path d="M452 193 L421 201" stroke="${INK}" stroke-width="3.4"/><path d="M452 193 L421 201" stroke="${PAPER}" stroke-width="1.6"/>`+
-      `<path d="M415 195 L421 201 L419 209 L412 207 Z" fill="${PAPER}" stroke-width=".9"/>`+
-      `<path d="M412 207 C430 203 456 199 481 197 C471 202 453 207 435 210 C424 211 416 211 412 207 Z" fill="${PAPER}" stroke-width="1.05"/>`+
-      chain([392,222],[378,236],[360,250],5,9,7)+chain([360,250],[310,250],[268,272],7,11,7)+
-      P('M348 254 Q338 280 352 304 M334 254 Q322 282 336 310 M320 256 Q308 284 320 314','stroke-width="1.2"')+
-      P('M410 300 C404 330 380 352 344 356 L340 340 C368 334 388 318 396 298 Z','stroke-dasharray="4 3"')+
-      `<circle cx="330" cy="330" r="28" stroke-width="1.1"/>`+
-      bone(372,262,330,286,4)+bone(330,286,372,294,3)+
-      bone(300,292,338,338,6)+bone(338,338,326,384,5)+bone(326,384,322,438,4)+
-      P('M322 438 L333 441 L344 443 L354 445 M322 438 L330 444 L338 448 M322 438 L330 439 L339 439 M322 438 L316 441','stroke-width="2"')})+scale(74,'2 cm');
-}
-function henInner(){
-  const rs=[[414,216],[400,216],[386,216],[372,216],[358,218]],re=[[436,272],[420,286],[404,298],[388,310],[372,320]];
-  let ribs='';rs.forEach((s,i)=>{const e=re[i];ribs+=`<path d="M${s[0]} ${s[1]} Q${s[0]+16} ${(s[1]+e[1])/2} ${e[0]} ${e[1]}" stroke="${INK}" stroke-width="4.4"/><path d="M${s[0]} ${s[1]} Q${s[0]+16} ${(s[1]+e[1])/2} ${e[0]} ${e[1]}" stroke="${PAPER}" stroke-width="2.4"/>`;});
-  const pec='M462 262 C468 300 444 340 392 354 C364 358 350 340 360 318 C376 290 420 268 462 262 Z',thigh='M290 236 C320 228 356 250 366 290 C374 330 362 370 346 380 C330 370 318 340 306 310 C296 290 286 260 290 236 Z';
-  const fur=(d)=>`<path d="${d}" stroke="${INK}" stroke-width="6.4"/><path d="${d}" stroke="${PAPER}" stroke-width="3.6"/>`;
-  return layer({
-    wash:W(pec,'#d97a68')+W(thigh,'#c96a58'),
-    hatch:W(pec,'url(#hatchR)','opacity=".8"')+W(thigh,'url(#hatchR)'),
-    ink:`<g stroke-dasharray="2 5" opacity=".42" stroke-width="1.1">${P(HEN.body)}${P(HEN.head)}${P(COMBS.single.d)}${P(HEN.wattle)}${P(HEN.upper)}</g>`+
-      
-      `<path d="M455 112 C450 96 461 84 476 84 C486 84 492 89 495 96 C489 104 483 112 476 119 C467 123 459 120 455 112 Z" fill="${PAPER}" stroke-width="1.3"/>`+
-      `<ellipse cx="482" cy="103" rx="10.5" ry="10" fill="url(#hatch)" stroke-width="1.1"/><ellipse cx="482" cy="103" rx="10.5" ry="10" fill="${PAPER}" fill-opacity=".55" stroke="none"/>`+
-      Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2,b=(i+.8)/14*Math.PI*2,R=6.6,r2=4.4;return`<path d="M${(482+Math.cos(a)*r2).toFixed(1)} ${(103+Math.sin(a)*r2).toFixed(1)} L${(482+Math.cos(a)*R).toFixed(1)} ${(103+Math.sin(a)*R).toFixed(1)} L${(482+Math.cos(b)*R).toFixed(1)} ${(103+Math.sin(b)*R).toFixed(1)}" stroke-width=".6"/>`;}).join('')+
-      P('M459 100 C464 95 470 93 476 94 M462 108 C466 104 470 104 473 106','stroke-width=".6"')+P('M492 92 C496 96 497 102 494 108','stroke-width="1"')+
-      `<path d="M492 92 C502 94 512 98 520 104 C526 108 530 113 531 117 C522 115 512 113 500 112 C496 107 494 100 492 92 Z" fill="${PAPER}" stroke-width="1.2"/>`+
-      `<ellipse cx="507" cy="104" rx="6.5" ry="2.6" transform="rotate(18 507 104)" fill="url(#hatch)" stroke-width=".8"/>`+P('M500 112 C512 112 522 114 530 117','stroke-width=".6"')+
-      `<path d="M499 112 L476 119" stroke="${INK}" stroke-width="3.6"/><path d="M499 112 L476 119" stroke="${PAPER}" stroke-width="1.8"/>`+
-      `<path d="M470 113 L476 119 L474 127 L467 125 Z" fill="${PAPER}" stroke-width="1"/>`+
-      `<path d="M468 125 C484 122 506 120 529 120 C521 124 507 127 491 129 C480 130 472 129 468 125 Z" fill="${PAPER}" stroke-width="1.1"/><ellipse cx="483" cy="126" rx="5" ry="1.6" fill="url(#hatch)" stroke-width=".6"/>`+
-      `<path d="M457 114 C456 118 458 121 461 121" stroke-width="1.2"/>`+
-      chain([456,122],[430,148],[440,172],6,9,8)+chain([440,172],[452,198],[426,216],6,10,8)+chain([426,216],[392,212],[352,212],5,11,8)+
-      `<path d="M362 206 C340 198 300 196 270 200 C256 202 246 208 240 216 C238 226 244 236 252 244 C262 252 276 256 292 256 L300 240 C310 232 326 226 346 224 C356 222 362 216 362 206 Z" fill="${PAPER}" stroke-width="1.3"/>`+
-      P('M356 204 l1 7 M346 202 l1 7 M336 201 l1 7 M326 200 l1 7 M316 200 l1 7 M306 200 l1 7 M296 200 l1 7 M286 201 l1 7 M276 202 l1 7','stroke-width=".6"')+P('M360 212 C336 208 300 207 262 212','stroke-width=".8"')+
-      `<ellipse cx="306" cy="229" rx="6.5" ry="6" fill="url(#hatch)" stroke-width="1"/><ellipse cx="280" cy="233" rx="12" ry="5.5" transform="rotate(-8 280 233)" fill="url(#hatch)" stroke-width=".9"/><ellipse cx="272" cy="249" rx="5" ry="2.6" fill="url(#hatch)" stroke-width=".8"/>`+
-      `<path d="M298 250 C280 259 260 267 236 275" stroke="${INK}" stroke-width="4.4"/><path d="M298 250 C280 259 260 267 236 275" stroke="${PAPER}" stroke-width="2.2"/>`+
-      [[240,212],[234,208],[228,204],[222,200]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(-28)"><rect x="-3" y="-3.4" width="6" height="6.8" rx="1.4" fill="${PAPER}" stroke-width="1"/><path d="M0 -3.4 l-1 -5 M0 3.4 l-1 4.5" stroke-width="1.2"/></g>`).join('')+
-      `<path d="M219 199 C212 188 207 175 207 160 C215 167 222 178 224 190 C225 196 223 200 219 201 Z" fill="${PAPER}" stroke-width="1.2"/>`+P('M216 196 C212 186 210 176 210 166','stroke-width=".6"')+
-      ribs+bone(432,216,352,226,3.4)+bone(444,220,456,266,5)+fur('M446 212 Q474 246 468 266')+fur('M438 216 Q462 250 468 266')+
-      `<path d="M452 262 C458 265 466 270 471 276 C469 297 459 320 441 336 C421 352 393 360 363 358 L331 352 C337 345 348 339 360 335 L323 334 C335 326 351 320 369 318 C391 306 414 290 432 274 C440 268 446 264 452 262 Z" fill="${PAPER}" stroke-width="1.25"/>`+
-      P('M471 278 C467 300 457 322 439 338 C419 354 391 362 361 360','stroke-width="1.8"')+P('M462 281 C450 301 432 317 404 331 C388 338 370 342 350 344','stroke-width=".8"')+
-      P('M452 266 C454 276 452 286 446 296 M366 322 C372 326 378 330 386 332','stroke-width=".6"')+`<ellipse cx="420" cy="306" rx="4" ry="2" transform="rotate(-30 420 306)" fill="url(#hatch)" stroke-width=".6"/>`+
-      bone(436,222,384,164,6)+bone(384,164,410,98,4)+bone(389,168,415,103,2.6)+bone(410,98,394,54,4)+bone(394,54,388,34,2.4)+
-      bone(300,232,350,292,7)+bone(350,292,356,378,6)+bone(346,298,340,338,2)+bone(356,378,350,456,5)+
-      P('M350 456 L366 460 L382 464 L397 466 M350 456 L362 464 L374 470 L384 474 M350 456 L362 457 L374 458 L385 458 M350 456 L341 459 L333 462','stroke-width="2.6"'),
-    fine:`<g stroke="${RED}">${P('M452 280 C430 310 404 330 372 342 M440 270 C420 296 396 316 366 328 M310 250 C330 280 344 320 348 360')}</g>`})+scale(100,'10 cm');
-}
+/* Day-14 embryo plate (a third view of the egg): images/anatomy/egg-embryo-day14.webp. */
+function embryoView(){return plateImg('images/anatomy/egg-embryo-day14.webp')+scale(90,'1 cm');}
+/* Chick plates: images/anatomy/chick-outside.webp and chick-skeleton.webp. */
+function chickOuter(){return plateImg('images/anatomy/chick-outside.webp')+scale(70,'2 cm');}
+function chickInner(){return plateImg('images/anatomy/chick-skeleton.webp')+scale(70,'2 cm');}
+/* Adult skeleton plate: images/anatomy/chicken-skeleton.webp. */
+function henInner(){return plateImg('images/anatomy/chicken-skeleton.webp')+scale(110,'10 cm');}
 
 /* ---------- breeds ---------- */
 const BREEDS=[
@@ -1057,8 +950,9 @@ const FPATTERNS=[
 ];
 
 /* ---------- anatomy data ---------- */
-const henOuter=()=>drawHen(BREEDS[2],'hen')+scale(100,'10 cm');
-const rooOuter=()=>drawHen(BREEDS[2],'rooster')+scale(100,'10 cm');
+/* Adult plates use the Rhode Island Red pictures from the Field Guide (square images, centered on the plate). */
+const henOuter=()=>plateImg('images/field-guide/rhode-island-red-hen.png')+scale(80,'10 cm');
+const rooOuter=()=>plateImg('images/field-guide/rhode-island-red-rooster.png')+scale(80,'10 cm');
 const STAGES={
   egg:{name:'Fresh egg',cap:'fig. 1 · Brown egg, freshly laid',kv:[['58 g','typical mass'],['37.5 °C','to incubate'],['21 days','until hatch']],
     outer:{draw:eggOuter,parts:[
@@ -1075,87 +969,84 @@ const STAGES={
       {n:'Chalazae',t:'yolk anchors',a:[294,122],p:[400,70],d:'Twisted cords of protein that hold the yolk in the middle, like a hammock. The yolk can spin so the germinal disc always floats to the top.'},
       {n:'Germinal disc',t:'blastoderm',a:[246,203],p:[190,40],d:'The small white spot where an embryo begins. In a fertilized egg it already holds tens of thousands of cells when the egg is laid.'},
       {n:'Yolk',t:'vitellus',a:[329,304],p:[500,300],d:'Fat, protein and vitamins for the whole incubation. It is laid down in daily rings of light and dark yolk, a bit like tree rings.'}]}},
+  /* Not a separate stage: shown as the egg's third view ("Embryo" button) */
   embryo:{name:'Embryo, day 14',cap:'fig. 2 · Incubated egg, day 14',kv:[['Day 14','of 21'],['Day 2','first heartbeat'],['~12%','egg mass lost as water by hatch']],
-    outer:{draw:embryoOuter,parts:[
-      {n:'Candling',t:'shining a light through',a:[360,180],p:[470,130],d:'Hold an egg to a bright light in the dark and the inside glows. Farmers have checked eggs this way for centuries to see which ones are developing.'},
-      {n:'Blood vessels',t:'a lung inside the shell',a:[372,330],p:[490,370],d:'A web of vessels spreads just under the shell membranes. It picks up oxygen through the pores and works as the embryo\'s lung.'},
-      {n:'Embryo shadow',t:'the dark mass',a:[280,300],p:[130,330],d:'By day 14 the embryo is big enough to show as a dark shape that moves when the egg is turned.'},
-      {n:'Air cell',t:'growing every day',a:[300,420],p:[392,494],d:'As water evaporates through the shell, the air cell gets bigger. Its size tells you if humidity in the incubator is right.'}]},
-    inner:{draw:embryoInner,parts:[
-      {n:'Embryo',t:'curled, head down',a:[300,330],p:[150,420],d:'Feathers, beak and claws are forming. Over the next week it turns so its beak points toward the air cell, ready to hatch.'},
-      {n:'Eye',t:'biggest organ in the head',a:[248,272],p:[146,216],d:'A chick\'s eyes are huge from the start. At this stage each eye is larger than the brain.'},
-      {n:'Amnion',t:'water bag',a:[380,300],p:[492,280],d:'A sac of amniotic fluid that cushions the embryo, the same kind of membrane that surrounds human babies. It is what makes birds, reptiles and mammals amniotes.'},
-      {n:'Allantois',t:'lung and waste bag',a:[220,380],p:[110,440],d:'Collects waste and, pressed against the shell, swaps oxygen and carbon dioxide through the pores.'},
-      {n:'Yolk sac',t:'vitellus',a:[300,190],p:[392,136],d:'Shrinking as the embryo eats it. A cord of blood vessels links it to the belly. It is pulled inside just before hatching.'},
-      {n:'Albumen',t:'what\'s left of the white',a:[300,108],p:[220,52],d:'Most of the white has been used for water and protein. The rest is swallowed by the embryo before hatching.'},
-      {n:'Air space',t:'first breath here',a:[300,425],p:[392,494],d:'Much larger now. On day 19 or 20 the chick will poke into it and start breathing air.'}]}},
+    view:{draw:embryoView,parts:[
+      {n:'Embryo',t:'curled, head down',a:[230,250],p:[60,180],d:'Feathers, beak and claws are forming. Over the next week it turns so its beak points toward the air cell, ready to hatch.'},
+      {n:'Eye',t:'biggest organ in the head',a:[320,165],p:[480,120],d:'A chick\'s eyes are huge from the start. At this stage each eye is larger than the brain.'},
+      {n:'Amnion',t:'water bag',a:[124,330],p:[50,290],d:'A sac of amniotic fluid that cushions the embryo, the same kind of membrane that surrounds human babies. It is what makes birds, reptiles and mammals amniotes.'},
+      {n:'Allantois',t:'lung and waste bag',a:[240,105],p:[120,70],d:'Collects waste and, pressed against the shell, swaps oxygen and carbon dioxide through the pores.'},
+      {n:'Blood vessels',t:'a lung inside the shell',a:[385,205],p:[540,230],d:'A web of vessels spreads just under the shell membranes. It picks up oxygen through the pores and works as the embryo\'s lung.'},
+      {n:'Yolk sac',t:'vitellus',a:[370,420],p:[540,430],d:'Shrinking as the embryo eats it. A cord of blood vessels links it to the belly. It is pulled inside just before hatching.'},
+      {n:'Albumen',t:'what\'s left of the white',a:[300,488],p:[400,506],d:'Most of the white has been used for water and protein. The rest is swallowed by the embryo before hatching.'},
+      {n:'Air space',t:'first breath here',a:[300,45],p:[410,28],d:'Much larger now. On day 19 or 20 the chick will poke into it and start breathing air.'}]}},
   chick:{name:'Hatchling',cap:'fig. 3 · Chick, one day old',kv:[['40 g','about ⅔ of the egg'],['32–35 °C','needs warmth'],['~3 days','without food']],
     outer:{draw:chickOuter,parts:[
-      {n:'Egg tooth',t:'caruncle',a:[483,190],p:[524,150],d:'A hard tip on the beak used to pip through the shell on day 21. It falls off or is reabsorbed within a few days of hatching.'},
-      {n:'Eyes',t:'open at hatch',a:[434,177],p:[470,112],d:'Chicks hatch with open eyes and can peck accurately within hours. Biologists call this being precocial: born ready to go.'},
-      {n:'Natal down',t:'first feathers',a:[392,150],p:[352,110],d:'Fluffy down traps heat, but a chick cannot fully control its body temperature for its first weeks. It runs under the hen to warm up.'},
-      {n:'Wing',t:'feathers first',a:[352,288],p:[290,214],d:'Real feathers start on the wings within days. A chick can flutter-hop at about two weeks old.'},
-      {n:'Navel',t:'yolk sac scar',a:[350,392],p:[290,430],d:'Just before hatching, the chick pulls the leftover yolk into its belly. The navel seals over it.'},
-      {n:'Feet',t:'ready to walk',a:[350,444],p:[430,486],d:'Within hours a chick can walk, follow its mother and imprint on the first moving thing it sees.'}]},
+      {n:'Egg tooth',t:'caruncle',a:[456,151],p:[520,120],d:'A hard tip on the beak used to pip through the shell on day 21. It falls off or is reabsorbed within a few days of hatching.'},
+      {n:'Eyes',t:'open at hatch',a:[402,133],p:[440,60],d:'Chicks hatch with open eyes and can peck accurately within hours. Biologists call this being precocial: born ready to go.'},
+      {n:'Natal down',t:'first feathers',a:[243,188],p:[200,110],d:'Fluffy down traps heat, but a chick cannot fully control its body temperature for its first weeks. It runs under the hen to warm up.'},
+      {n:'Wing',t:'feathers first',a:[253,228],p:[130,240],d:'Real feathers start on the wings within days. A chick can flutter-hop at about two weeks old.'},
+      {n:'Navel',t:'yolk sac scar',a:[284,324],p:[200,420],d:'Just before hatching, the chick pulls the leftover yolk into its belly. The navel seals over it.'},
+      {n:'Feet',t:'ready to walk',a:[324,405],p:[430,486],d:'Within hours a chick can walk, follow its mother and imprint on the first moving thing it sees.'}]},
     inner:{draw:chickInner,parts:[
-      {n:'Skull',t:'still fusing',a:[404,160],p:[370,108],d:'Huge compared with the body. The skull bones have not fused yet, and the brain grows fast in the first weeks.'},
-      {n:'Eye socket',t:'orbit',a:[434,178],p:[484,128],d:'The eyes take up much of the head. Each eye is larger than the brain hemisphere behind it.'},
-      {n:'Keel',t:'mostly cartilage',a:[392,326],p:[462,352],d:'The breastbone keel is soft cartilage at hatch and turns to bone over months. Flight muscles stay small for now.'},
-      {n:'Yolk sac',t:'packed lunch',a:[330,334],p:[262,396],d:'The leftover yolk can feed a chick for up to three days. That is why newly hatched chicks can be shipped without food or water.'},
-      {n:'Leg muscles',t:'built to walk',a:[312,322],p:[236,320],d:'Legs are already strong at hatch, so the chick can forage beside the hen from day one.'},
-      {n:'Spine',t:'vertebral column',a:[312,252],p:[290,200],d:'A short neck for now. The neck lengthens fast as the chick grows into its adult proportions.'}]}},
+      {n:'Skull',t:'still fusing',a:[380,35],p:[300,30],d:'Huge compared with the body. The skull bones have not fused yet, and the brain grows fast in the first weeks.'},
+      {n:'Eye socket',t:'orbit',a:[435,60],p:[520,130],d:'The eyes take up much of the head. Each eye is larger than the brain hemisphere behind it.'},
+      {n:'Keel',t:'mostly cartilage',a:[300,292],p:[420,340],d:'The breastbone keel is soft cartilage at hatch and turns to bone over months. Flight muscles stay small for now.'},
+      {n:'Yolk sac',t:'packed lunch',a:[205,298],p:[100,220],d:'The leftover yolk can feed a chick for up to three days. That is why newly hatched chicks can be shipped without food or water.'},
+      {n:'Leg muscles',t:'built to walk',a:[240,318],p:[140,372],d:'Legs are already strong at hatch, so the chick can forage beside the hen from day one.'},
+      {n:'Spine',t:'vertebral column',a:[290,175],p:[240,130],d:'A short neck for now. The neck lengthens fast as the chick grows into its adult proportions.'}]}},
   chicken:{name:'Adult hen',cap:'fig. 4 · Rhode Island Red',kv:[['2–3 kg','hen; roosters 3–4 kg'],['41 °C','body temperature'],['~300','eggs a year, modern layer']],
     hen:{draw:henOuter,parts:[
-      {n:'Comb',t:'single comb',a:[482,80],p:[470,36],d:'Bare, blood-rich skin that releases heat. A hen\'s comb is smaller than a rooster\'s and turns bright red when she is laying.'},
-      {n:'Eye',t:'sees ultraviolet',a:[486,104],p:[548,66],d:'Chickens have four kinds of color cones plus "double cones", and can see ultraviolet light.'},
-      {n:'Beak',t:'keratin over bone',a:[520,112],p:[562,110],d:'Grows all the time and is worn down by pecking. The tip is packed with touch receptors for sorting seeds from grit.'},
-      {n:'Wattles',t:'heat and signals',a:[504,146],p:[552,164],d:'Help cool the bird. Smaller on hens than on roosters.'},
-      {n:'Earlobe',t:'egg color clue',a:[466,117],p:[424,88],d:'A rough rule breeders use: red earlobes often mean brown eggs, white earlobes often mean white eggs.'},
-      {n:'Hackle',t:'neck feathers',a:[454,170],p:[400,138],d:'Neck feathers with rounded tips on a hen. They flare out when she is threatened.'},
-      {n:'Back',t:'',a:[330,214],p:[326,164],d:'Broad and flat on a laying hen, giving room for the egg-making organs inside.'},
-      {n:'Wing',t:'short-burst flight',a:[350,272],p:[262,166],d:'Chickens can fly short distances to escape or reach a roost. The record flight lasted 13 seconds.'},
-      {n:'Tail feathers',t:'fan-shaped',a:[150,130],p:[108,62],d:'A hen\'s tail is a neat fan, held fairly upright. No sickle feathers.'},
-      {n:'Fluff',t:'soft underfeathers',a:[268,318],p:[208,350],d:'Downy feathers around the vent and thighs keep the hen warm and cover her eggs when she sits on the nest.'},
-      {n:'Hock joint',t:'the ankle',a:[352,394],p:[290,404],d:'Looks like a backward knee, but it is the ankle. The real knee is hidden in the feathers.'},
-      {n:'Shank',t:'scaled leg',a:[352,426],p:[288,446],d:'Fused foot bones covered in scales, a reminder of reptile ancestors. Its color is set by breed.'},
-      {n:'Toes & claws',t:'four toes',a:[392,464],p:[444,494],d:'Three toes forward, one back. The claws are used for scratching up food from the ground.'}]},
+      {n:'Comb',t:'single comb',a:[430,50],p:[380,22],d:'Bare, blood-rich skin that releases heat. A hen\'s comb is smaller than a rooster\'s and turns bright red when she is laying.'},
+      {n:'Eye',t:'sees ultraviolet',a:[429,86],p:[520,60],d:'Chickens have four kinds of color cones plus "double cones", and can see ultraviolet light.'},
+      {n:'Beak',t:'keratin over bone',a:[462,100],p:[540,105],d:'Grows all the time and is worn down by pecking. The tip is packed with touch receptors for sorting seeds from grit.'},
+      {n:'Wattles',t:'heat and signals',a:[438,125],p:[520,150],d:'Help cool the bird. Smaller on hens than on roosters.'},
+      {n:'Earlobe',t:'egg color clue',a:[414,95],p:[330,60],d:'A rough rule breeders use: red earlobes often mean brown eggs, white earlobes often mean white eggs.'},
+      {n:'Hackle',t:'neck feathers',a:[410,160],p:[300,120],d:'Neck feathers with rounded tips on a hen. They flare out when she is threatened.'},
+      {n:'Back',t:'',a:[270,195],p:[250,150],d:'Broad and flat on a laying hen, giving room for the egg-making organs inside.'},
+      {n:'Wing',t:'short-burst flight',a:[260,250],p:[60,250],d:'Chickens can fly short distances to escape or reach a roost. The record flight lasted 13 seconds.'},
+      {n:'Tail feathers',t:'fan-shaped',a:[115,165],p:[60,110],d:'A hen\'s tail is a neat fan, held fairly upright. No sickle feathers.'},
+      {n:'Fluff',t:'soft underfeathers',a:[190,345],p:[110,370],d:'Downy feathers around the vent and thighs keep the hen warm and cover her eggs when she sits on the nest.'},
+      {n:'Hock joint',t:'the ankle',a:[262,385],p:[150,410],d:'Looks like a backward knee, but it is the ankle. The real knee is hidden in the feathers.'},
+      {n:'Shank',t:'scaled leg',a:[300,430],p:[380,420],d:'Fused foot bones covered in scales, a reminder of reptile ancestors. Its color is set by breed.'},
+      {n:'Toes & claws',t:'four toes',a:[330,465],p:[430,494],d:'Three toes forward, one back. The claws are used for scratching up food from the ground.'}]},
     rooster:{draw:rooOuter,parts:[
-      {n:'Comb',t:'large, deep red',a:[482,46],p:[430,22],d:'Much bigger than a hen\'s. Its size and color signal health and testosterone to hens and rivals.'},
-      {n:'Wattles',t:'long and swinging',a:[506,140],p:[556,152],d:'Roosters shake their wattles while calling hens over to food, a display called tidbitting.'},
-      {n:'Hackle',t:'pointed neck feathers',a:[476,150],p:[546,108],d:'Long, pointed, glossy feathers. Pointed hackles are one of the surest ways to tell a young rooster from a hen.'},
-      {n:'Cape',t:'',a:[418,200],p:[394,140],d:'Where the hackle drapes over the shoulders and the top of the back.'},
-      {n:'Shoulder',t:'',a:[452,246],p:[530,236],d:'The front edge of the wing where it meets the body, tucked under the hackle.'},
-      {n:'Wing bow',t:'',a:[424,262],p:[528,284],d:'The upper front of the folded wing, often a brighter color on roosters.'},
-      {n:'Back',t:'',a:[350,212],p:[344,160],d:'Shorter and narrower than a hen\'s, sloping down into the saddle.'},
-      {n:'Saddle',t:'pointed back feathers',a:[294,232],p:[286,166],d:'Long pointed feathers on the lower back that hang over the wing tips. Hens\' saddle feathers are short and round.'},
-      {n:'Sickle feathers',t:'curved tail feathers',a:[96,104],p:[64,52],d:'The long curved feathers that arch over the tail. Only roosters grow them.'},
-      {n:'Main tail',t:'',a:[176,150],p:[200,94],d:'The straight tail feathers underneath the sickles, the same set a hen has.'},
-      {n:'Lesser sickles',t:'',a:[148,262],p:[94,300],d:'Shorter curved feathers at the sides of the tail.'},
-      {n:'Fluff',t:'',a:[272,322],p:[212,352],d:'Soft downy feathers around the thighs and vent.'},
-      {n:'Hock joint',t:'the ankle',a:[360,402],p:[300,412],d:'Looks like a backward knee, but it is the ankle.'},
-      {n:'Spur',t:'bone plus keratin',a:[344,437],p:[290,446],d:'A sharp point on the back of the leg with a bony core. It keeps growing, so you can roughly age a rooster by its spurs.'},
-      {n:'Toes & claws',t:'',a:[400,474],p:[448,500],d:'Same four toes as a hen, used for scratching and for holding a perch.'}]},
+      {n:'Comb',t:'large, deep red',a:[165,75],p:[230,40],d:'Much bigger than a hen\'s. Its size and color signal health and testosterone to hens and rivals.'},
+      {n:'Wattles',t:'long and swinging',a:[150,150],p:[60,180],d:'Roosters shake their wattles while calling hens over to food, a display called tidbitting.'},
+      {n:'Hackle',t:'pointed neck feathers',a:[200,160],p:[260,120],d:'Long, pointed, glossy feathers. Pointed hackles are one of the surest ways to tell a young rooster from a hen.'},
+      {n:'Cape',t:'',a:[230,215],p:[262,175],d:'Where the hackle drapes over the shoulders and the top of the back.'},
+      {n:'Shoulder',t:'',a:[200,260],p:[50,270],d:'The front edge of the wing where it meets the body, tucked under the hackle.'},
+      {n:'Wing bow',t:'',a:[240,290],p:[60,320],d:'The upper front of the folded wing, often a brighter color on roosters.'},
+      {n:'Back',t:'',a:[300,232],p:[336,192],d:'Shorter and narrower than a hen\'s, sloping down into the saddle.'},
+      {n:'Saddle',t:'pointed back feathers',a:[375,220],p:[560,190],d:'Long pointed feathers on the lower back that hang over the wing tips. Hens\' saddle feathers are short and round.'},
+      {n:'Sickle feathers',t:'curved tail feathers',a:[460,190],p:[530,130],d:'The long curved feathers that arch over the tail. Only roosters grow them.'},
+      {n:'Main tail',t:'',a:[445,240],p:[540,250],d:'The straight tail feathers underneath the sickles, the same set a hen has.'},
+      {n:'Lesser sickles',t:'',a:[410,270],p:[520,310],d:'Shorter curved feathers at the sides of the tail.'},
+      {n:'Fluff',t:'',a:[330,370],p:[400,400],d:'Soft downy feathers around the thighs and vent.'},
+      {n:'Hock joint',t:'the ankle',a:[258,405],p:[140,395],d:'Looks like a backward knee, but it is the ankle.'},
+      {n:'Spur',t:'bone plus keratin',a:[325,430],p:[380,440],d:'A sharp point on the back of the leg with a bony core. It keeps growing, so you can roughly age a rooster by its spurs.'},
+      {n:'Toes & claws',t:'',a:[220,465],p:[262,505],d:'Same four toes as a hen, used for scratching and for holding a perch.'}]},
     inner:{draw:henInner,parts:[
-      {n:'Skull',t:'light and thin',a:[470,94],p:[512,46],d:'Paper-thin bone with air spaces keeps the head light. The eye socket takes up much of it.'},
-      {n:'Beak bones',t:'incisive & mandible',a:[518,118],p:[562,140],d:'The upper beak is built on the incisive (premaxilla) bone, the lower on the mandible. A small quadrate bone lets the upper beak flex up when the mouth opens.'},
-      {n:'Neck vertebrae',t:'14 cervical bones',a:[446,180],p:[510,196],d:'Twice as many as yours, in an S-curve. That lets a chicken hold its head perfectly still while its body moves. The first two are the atlas and epistropheus (axis).'},
-      {n:'Wing bones',t:'humerus, radius, ulna',a:[398,130],p:[330,92],d:'Raised here to show them. Same plan as your arm: humerus, then radius and ulna, then fused hand bones (metacarpus) and phalanges. The humerus is hollow and filled with air.'},
-      {n:'Scapula',t:'shoulder blade',a:[390,222],p:[344,170],d:'A thin, sword-shaped bone lying along the ribs.'},
-      {n:'Clavicle & coracoid',t:'wishbone and strut',a:[460,248],p:[540,236],d:'The two clavicles fuse into the wishbone (furcula), which flexes like a spring. The coracoid is a strong strut from shoulder to breastbone.'},
-      {n:'Breast muscle',t:'pectoralis major',a:[420,310],p:[520,300],d:'Pulls the wing down. White meat: built for short, explosive bursts, with little oxygen-storing myoglobin.'},
-      {n:'Keel',t:'sternum',a:[430,330],p:[492,380],d:'A deep blade on the breastbone that anchors the flight muscles.'},
-      {n:'Ilium & synsacrum',t:'fused hips and spine',a:[300,210],p:[292,160],d:'Vertebrae fused to the pelvis make a rigid frame for walking all day and for laying eggs.'},
-      {n:'Pygostyle',t:'"parson\'s nose"',a:[213,180],p:[168,150],d:'Fused tail bones that anchor the tail feathers. It replaced the long bony tail of dinosaurs.'},
-      {n:'Ischium & pubis',t:'rear hip bones',a:[258,266],p:[198,292],d:'The pubis is a thin rod pointing backward. The gap between the two pubic bones widens when a hen is laying, and keepers check it by touch.'},
-      {n:'Femur',t:'thigh bone',a:[326,262],p:[240,332],d:'Short and held almost horizontally, hidden inside the body feathers.'},
-      {n:'Tibia & fibula',t:'drumstick bones',a:[353,340],p:[410,394],d:'The tibia is fused with ankle bones (tibiotarsus). The fibula is a thin splint beside it.'},
-      {n:'Metatarsus',t:'the shank',a:[352,420],p:[290,440],d:'Fused foot bones, so chickens walk on their toes.'}]}}
+      {n:'Skull',t:'light and thin',a:[385,45],p:[320,22],d:'Paper-thin bone with air spaces keeps the head light. The eye socket takes up much of it.'},
+      {n:'Beak bones',t:'incisive & mandible',a:[470,58],p:[530,95],d:'The upper beak is built on the incisive (premaxilla) bone, the lower on the mandible. A small quadrate bone lets the upper beak flex up when the mouth opens.'},
+      {n:'Neck vertebrae',t:'14 cervical bones',a:[410,130],p:[500,170],d:'Twice as many as yours, in an S-curve. That lets a chicken hold its head perfectly still while its body moves. The first two are the atlas and epistropheus (axis).'},
+      {n:'Wing bones',t:'humerus, radius, ulna',a:[250,110],p:[160,130],d:'Raised here to show them. Same plan as your arm: humerus, then radius and ulna, then fused hand bones (metacarpus) and phalanges. The humerus is hollow and filled with air.'},
+      {n:'Scapula',t:'shoulder blade',a:[270,205],p:[320,135],d:'A thin, sword-shaped bone lying along the ribs.'},
+      {n:'Clavicle & coracoid',t:'wishbone and strut',a:[335,240],p:[470,250],d:'The two clavicles fuse into the wishbone (furcula), which flexes like a spring. The coracoid is a strong strut from shoulder to breastbone.'},
+      {n:'Breast muscle',t:'pectoralis major',a:[330,300],p:[470,320],d:'Pulls the wing down. White meat: built for short, explosive bursts, with little oxygen-storing myoglobin.'},
+      {n:'Keel',t:'sternum',a:[300,343],p:[390,405],d:'A deep blade on the breastbone that anchors the flight muscles.'},
+      {n:'Ilium & synsacrum',t:'fused hips and spine',a:[220,220],p:[170,180],d:'Vertebrae fused to the pelvis make a rigid frame for walking all day and for laying eggs.'},
+      {n:'Pygostyle',t:'"parson\'s nose"',a:[100,278],p:[60,240],d:'Fused tail bones that anchor the tail feathers. It replaced the long bony tail of dinosaurs.'},
+      {n:'Ischium & pubis',t:'rear hip bones',a:[150,310],p:[90,340],d:'The pubis is a thin rod pointing backward. The gap between the two pubic bones widens when a hen is laying, and keepers check it by touch.'},
+      {n:'Femur',t:'thigh bone',a:[220,270],p:[170,345],d:'Short and held almost horizontally, hidden inside the body feathers.'},
+      {n:'Tibia & fibula',t:'drumstick bones',a:[220,338],p:[130,390],d:'The tibia is fused with ankle bones (tibiotarsus). The fibula is a thin splint beside it.'},
+      {n:'Metatarsus',t:'the shank',a:[195,420],p:[110,450],d:'Fused foot bones, so chickens walk on their toes.'}]}}
 };
 
 /* ---------- anatomy UI ---------- */
 let stage='chicken',layer_='outer',sex='hen',sel=0;
 const fig=$('#fig');
-const getL=()=>{const S=STAGES[stage];if(layer_==='inner')return S.inner;return stage==='chicken'?S[sex]:S.outer;};
+const getL=()=>{const S=STAGES[stage];if(layer_==='embryo')return STAGES.embryo.view;if(layer_==='inner')return S.inner;return stage==='chicken'?S[sex]:S.outer;};
 function pins(parts){
   return parts.map((p,i)=>{const right=p.p[0]<420;return `<g class="pin${i===sel?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="${i+1}: ${p.n}">
     <line class="lead" x1="${p.a[0]}" y1="${p.a[1]}" x2="${p.p[0]}" y2="${p.p[1]}"/><circle class="anchor" cx="${p.a[0]}" cy="${p.a[1]}" r="2.4"/>
@@ -1164,25 +1055,25 @@ function pins(parts){
 }
 function renderFig(){const L=getL();fig.innerHTML=L.draw()+pins(L.parts);fig.appendChild(fig.querySelector('.pin.on')||document.createTextNode(''));}
 function renderPanel(){
-  const S=STAGES[stage],L=getL(),p=L.parts[sel];
+  const S=layer_==='embryo'?STAGES.embryo:STAGES[stage],L=getL(),p=L.parts[sel];
   const nm=stage==='chicken'?(sex==='hen'?'Adult hen':'Adult rooster'):S.name;
   $('#kv').innerHTML=S.kv.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
-  const lay=layer_==='outer'?'External':(stage==='egg'||stage==='embryo'?'Cross-section':'Bones & muscles');
+  const lay=layer_==='outer'?'External':layer_==='embryo'?'Day 14':(stage==='egg'?'Cross-section':'Bones & muscles');
   $('#detail').innerHTML=`<p class="mono">${lay} · ${sel+1}/${L.parts.length}</p><h3>${p.n}</h3>${p.t?`<p class="term">${p.t}</p>`:''}<p class="d">${p.d}</p>`;
   $('#parts').innerHTML=L.parts.map((q,i)=>`<li><button type="button" data-i="${i}" class="${i===sel?'on':''}"><span class="n">${i+1}</span>${q.n}</button></li>`).join('');
-    $('#figCap').textContent=layer_==='outer'?S.cap+(stage==='chicken'?(sex==='hen'?' hen':' rooster'):''):S.cap.replace(/·.*/,'· '+lay.toLowerCase());
-  $('#figTitle').textContent=`${nm}, ${lay.toLowerCase()}`;
+    $('#figCap').textContent=layer_!=='inner'?S.cap+(stage==='chicken'?(sex==='hen'?' hen':' rooster'):''):S.cap.replace(/·.*/,'· '+lay.toLowerCase());
+  $('#figTitle').textContent=layer_==='embryo'?S.name:`${nm}, ${lay.toLowerCase()}`;
   $('#sexSeg').hidden=!(stage==='chicken'&&layer_==='outer');
 }
 function select(i){sel=i;fig.querySelectorAll('.pin').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));const on=fig.querySelector('.pin.on');if(on)fig.appendChild(on);renderPanel();}
 function swap(){
   document.querySelectorAll('#stageSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stage===stage));
-  document.querySelectorAll('#layerSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layer===layer_));
+  document.querySelectorAll('#layerSeg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.layer===layer_);if(b.dataset.layer==='embryo')b.hidden=stage!=='egg';});
   document.querySelectorAll('#sexSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===sex));
   if(reduce){renderFig();renderPanel();return;}
   fig.classList.add('out');setTimeout(()=>{renderFig();renderPanel();requestAnimationFrame(()=>fig.classList.remove('out'));},200);
 }
-$('#stageSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.stage===stage)return;stage=b.dataset.stage;sel=0;swap();});
+$('#stageSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.stage===stage)return;stage=b.dataset.stage;if(stage!=='egg'&&layer_==='embryo')layer_='outer';sel=0;swap();});
 $('#layerSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.layer===layer_)return;layer_=b.dataset.layer;sel=0;swap();});
 $('#sexSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.sex===sex)return;sex=b.dataset.sex;sel=0;swap();});
 fig.addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)select(+g.dataset.i);});
@@ -1191,9 +1082,9 @@ $('#parts').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 renderFig();renderPanel();
 
 /* home lineup */
-const minis=[['egg','Egg','day 0',eggOuter],['embryo','Embryo','day 14 · candled',embryoOuter],['chick','Chick','day 21 · hatch',chickOuter],['chicken','Chicken','week 20 · first egg',henOuter]];
+const minis=[['egg','Egg','day 0',eggOuter],['embryo','Embryo','day 14',embryoView],['chick','Chick','day 21 · hatch',chickOuter],['chicken','Chicken','week 20 · first egg',henOuter]];
 $('#lineup').innerHTML=minis.map(m=>`<button class="mini" type="button" data-stage="${m[0]}"><div class="plate"><svg class="pl" viewBox="0 0 600 520" aria-hidden="true">${m[3]()}</svg></div><b>${m[1]}</b><span class="hand">${m[2]}</span></button>`).join('');
-$('#lineup').addEventListener('click',e=>{const b=e.target.closest('.mini');if(!b)return;stage=b.dataset.stage;layer_='outer';sex='hen';sel=0;swap();location.hash='anatomy';});
+$('#lineup').addEventListener('click',e=>{const b=e.target.closest('.mini');if(!b)return;stage=b.dataset.stage;layer_='outer';if(stage==='embryo'){stage='egg';layer_='embryo';}sex='hen';sel=0;swap();location.hash='anatomy';});
 
 /* ---------- field guide ---------- */
 /* Field Guide pictures are image files. Put them in the IMG_DIR folder with these names:
