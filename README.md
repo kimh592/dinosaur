@@ -10,12 +10,12 @@ An interactive field notebook about the chicken (*Gallus gallus domesticus*), ma
 - **Intelligence:** a quiz written from a chicken's point of view
 - **Relationships:** how chickens connect to the environment and to people
 
-The whole site is a single `index.html` file. It has no build step and no dependencies. Fonts load from Google Fonts.
+The whole site is a single `index.html` file, plus the Field Guide pictures in `images/field-guide/` (see [the list of file names](images/field-guide/FILE-NAMES.md)). It has no build step and no dependencies. Fonts load from Google Fonts.
 
 ## Publish with GitHub Pages
 
 1. Create a new public repository on GitHub, for example `gallus-lab`.
-2. Upload `index.html`, `.nojekyll` and this `README.md` to the root of the repository.
+2. Upload `index.html`, `.nojekyll`, this `README.md` and the `images` folder to the root of the repository.
    - On GitHub's website, use **Add file → Upload files**.
    - `.nojekyll` is a hidden file. If your computer hides it, you can skip it; the site works without it.
 3. Go to **Settings → Pages**.
