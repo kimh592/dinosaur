@@ -885,42 +885,8 @@ const CHICK={
 /* Chick plates: images/anatomy/chick-outside.webp and chick-skeleton.png (1184 x 1024). */
 function chickOuter(){return plateImg('images/anatomy/chick-outside.webp')+scale(70,'2 cm');}
 function chickInner(){return plateImg('images/anatomy/chick-skeleton.png')+scale(70,'2 cm');}
-function henInner(){
-  const rs=[[414,216],[400,216],[386,216],[372,216],[358,218]],re=[[436,272],[420,286],[404,298],[388,310],[372,320]];
-  let ribs='';rs.forEach((s,i)=>{const e=re[i];ribs+=`<path d="M${s[0]} ${s[1]} Q${s[0]+16} ${(s[1]+e[1])/2} ${e[0]} ${e[1]}" stroke="${INK}" stroke-width="4.4"/><path d="M${s[0]} ${s[1]} Q${s[0]+16} ${(s[1]+e[1])/2} ${e[0]} ${e[1]}" stroke="${PAPER}" stroke-width="2.4"/>`;});
-  const pec='M462 262 C468 300 444 340 392 354 C364 358 350 340 360 318 C376 290 420 268 462 262 Z',thigh='M290 236 C320 228 356 250 366 290 C374 330 362 370 346 380 C330 370 318 340 306 310 C296 290 286 260 290 236 Z';
-  const fur=(d)=>`<path d="${d}" stroke="${INK}" stroke-width="6.4"/><path d="${d}" stroke="${PAPER}" stroke-width="3.6"/>`;
-  return layer({
-    wash:W(pec,'#d97a68')+W(thigh,'#c96a58'),
-    hatch:W(pec,'url(#hatchR)','opacity=".8"')+W(thigh,'url(#hatchR)'),
-    ink:`<g stroke-dasharray="2 5" opacity=".42" stroke-width="1.1">${P(HEN.body)}${P(HEN.head)}${P(COMBS.single.d)}${P(HEN.wattle)}${P(HEN.upper)}</g>`+
-      
-      `<path d="M455 112 C450 96 461 84 476 84 C486 84 492 89 495 96 C489 104 483 112 476 119 C467 123 459 120 455 112 Z" fill="${PAPER}" stroke-width="1.3"/>`+
-      `<ellipse cx="482" cy="103" rx="10.5" ry="10" fill="url(#hatch)" stroke-width="1.1"/><ellipse cx="482" cy="103" rx="10.5" ry="10" fill="${PAPER}" fill-opacity=".55" stroke="none"/>`+
-      Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2,b=(i+.8)/14*Math.PI*2,R=6.6,r2=4.4;return`<path d="M${(482+Math.cos(a)*r2).toFixed(1)} ${(103+Math.sin(a)*r2).toFixed(1)} L${(482+Math.cos(a)*R).toFixed(1)} ${(103+Math.sin(a)*R).toFixed(1)} L${(482+Math.cos(b)*R).toFixed(1)} ${(103+Math.sin(b)*R).toFixed(1)}" stroke-width=".6"/>`;}).join('')+
-      P('M459 100 C464 95 470 93 476 94 M462 108 C466 104 470 104 473 106','stroke-width=".6"')+P('M492 92 C496 96 497 102 494 108','stroke-width="1"')+
-      `<path d="M492 92 C502 94 512 98 520 104 C526 108 530 113 531 117 C522 115 512 113 500 112 C496 107 494 100 492 92 Z" fill="${PAPER}" stroke-width="1.2"/>`+
-      `<ellipse cx="507" cy="104" rx="6.5" ry="2.6" transform="rotate(18 507 104)" fill="url(#hatch)" stroke-width=".8"/>`+P('M500 112 C512 112 522 114 530 117','stroke-width=".6"')+
-      `<path d="M499 112 L476 119" stroke="${INK}" stroke-width="3.6"/><path d="M499 112 L476 119" stroke="${PAPER}" stroke-width="1.8"/>`+
-      `<path d="M470 113 L476 119 L474 127 L467 125 Z" fill="${PAPER}" stroke-width="1"/>`+
-      `<path d="M468 125 C484 122 506 120 529 120 C521 124 507 127 491 129 C480 130 472 129 468 125 Z" fill="${PAPER}" stroke-width="1.1"/><ellipse cx="483" cy="126" rx="5" ry="1.6" fill="url(#hatch)" stroke-width=".6"/>`+
-      `<path d="M457 114 C456 118 458 121 461 121" stroke-width="1.2"/>`+
-      chain([456,122],[430,148],[440,172],6,9,8)+chain([440,172],[452,198],[426,216],6,10,8)+chain([426,216],[392,212],[352,212],5,11,8)+
-      `<path d="M362 206 C340 198 300 196 270 200 C256 202 246 208 240 216 C238 226 244 236 252 244 C262 252 276 256 292 256 L300 240 C310 232 326 226 346 224 C356 222 362 216 362 206 Z" fill="${PAPER}" stroke-width="1.3"/>`+
-      P('M356 204 l1 7 M346 202 l1 7 M336 201 l1 7 M326 200 l1 7 M316 200 l1 7 M306 200 l1 7 M296 200 l1 7 M286 201 l1 7 M276 202 l1 7','stroke-width=".6"')+P('M360 212 C336 208 300 207 262 212','stroke-width=".8"')+
-      `<ellipse cx="306" cy="229" rx="6.5" ry="6" fill="url(#hatch)" stroke-width="1"/><ellipse cx="280" cy="233" rx="12" ry="5.5" transform="rotate(-8 280 233)" fill="url(#hatch)" stroke-width=".9"/><ellipse cx="272" cy="249" rx="5" ry="2.6" fill="url(#hatch)" stroke-width=".8"/>`+
-      `<path d="M298 250 C280 259 260 267 236 275" stroke="${INK}" stroke-width="4.4"/><path d="M298 250 C280 259 260 267 236 275" stroke="${PAPER}" stroke-width="2.2"/>`+
-      [[240,212],[234,208],[228,204],[222,200]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(-28)"><rect x="-3" y="-3.4" width="6" height="6.8" rx="1.4" fill="${PAPER}" stroke-width="1"/><path d="M0 -3.4 l-1 -5 M0 3.4 l-1 4.5" stroke-width="1.2"/></g>`).join('')+
-      `<path d="M219 199 C212 188 207 175 207 160 C215 167 222 178 224 190 C225 196 223 200 219 201 Z" fill="${PAPER}" stroke-width="1.2"/>`+P('M216 196 C212 186 210 176 210 166','stroke-width=".6"')+
-      ribs+bone(432,216,352,226,3.4)+bone(444,220,456,266,5)+fur('M446 212 Q474 246 468 266')+fur('M438 216 Q462 250 468 266')+
-      `<path d="M452 262 C458 265 466 270 471 276 C469 297 459 320 441 336 C421 352 393 360 363 358 L331 352 C337 345 348 339 360 335 L323 334 C335 326 351 320 369 318 C391 306 414 290 432 274 C440 268 446 264 452 262 Z" fill="${PAPER}" stroke-width="1.25"/>`+
-      P('M471 278 C467 300 457 322 439 338 C419 354 391 362 361 360','stroke-width="1.8"')+P('M462 281 C450 301 432 317 404 331 C388 338 370 342 350 344','stroke-width=".8"')+
-      P('M452 266 C454 276 452 286 446 296 M366 322 C372 326 378 330 386 332','stroke-width=".6"')+`<ellipse cx="420" cy="306" rx="4" ry="2" transform="rotate(-30 420 306)" fill="url(#hatch)" stroke-width=".6"/>`+
-      bone(436,222,384,164,6)+bone(384,164,410,98,4)+bone(389,168,415,103,2.6)+bone(410,98,394,54,4)+bone(394,54,388,34,2.4)+
-      bone(300,232,350,292,7)+bone(350,292,356,378,6)+bone(346,298,340,338,2)+bone(356,378,350,456,5)+
-      P('M350 456 L366 460 L382 464 L397 466 M350 456 L362 464 L374 470 L384 474 M350 456 L362 457 L374 458 L385 458 M350 456 L341 459 L333 462','stroke-width="2.6"'),
-    fine:`<g stroke="${RED}">${P('M452 280 C430 310 404 330 372 342 M440 270 C420 296 396 316 366 328 M310 250 C330 280 344 320 348 360')}</g>`})+scale(100,'10 cm');
-}
+/* Adult skeleton plate: images/anatomy/chicken-skeleton.webp (square, centered on the plate). */
+function henInner(){return plateImg('images/anatomy/chicken-skeleton.webp')+scale(100,'10 cm');}
 
 /* ---------- breeds ---------- */
 const BREEDS=[
@@ -1106,20 +1072,20 @@ const STAGES={
       {n:'Spur',t:'bone plus keratin',a:[325,430],p:[380,440],d:'A sharp point on the back of the leg with a bony core. It keeps growing, so you can roughly age a rooster by its spurs.'},
       {n:'Toes & claws',t:'',a:[220,465],p:[262,505],d:'Same four toes as a hen, used for scratching and for holding a perch.'}]},
     inner:{draw:henInner,parts:[
-      {n:'Skull',t:'light and thin',a:[470,94],p:[512,46],d:'Paper-thin bone with air spaces keeps the head light. The eye socket takes up much of it.'},
-      {n:'Beak bones',t:'incisive & mandible',a:[518,118],p:[562,140],d:'The upper beak is built on the incisive (premaxilla) bone, the lower on the mandible. A small quadrate bone lets the upper beak flex up when the mouth opens.'},
-      {n:'Neck vertebrae',t:'14 cervical bones',a:[446,180],p:[510,196],d:'Twice as many as yours, in an S-curve. That lets a chicken hold its head perfectly still while its body moves. The first two are the atlas and epistropheus (axis).'},
-      {n:'Wing bones',t:'humerus, radius, ulna',a:[398,130],p:[330,92],d:'Raised here to show them. Same plan as your arm: humerus, then radius and ulna, then fused hand bones (metacarpus) and phalanges. The humerus is hollow and filled with air.'},
-      {n:'Scapula',t:'shoulder blade',a:[390,222],p:[344,170],d:'A thin, sword-shaped bone lying along the ribs.'},
-      {n:'Clavicle & coracoid',t:'wishbone and strut',a:[460,248],p:[540,236],d:'The two clavicles fuse into the wishbone (furcula), which flexes like a spring. The coracoid is a strong strut from shoulder to breastbone.'},
-      {n:'Breast muscle',t:'pectoralis major',a:[420,310],p:[520,300],d:'Pulls the wing down. White meat: built for short, explosive bursts, with little oxygen-storing myoglobin.'},
-      {n:'Keel',t:'sternum',a:[430,330],p:[492,380],d:'A deep blade on the breastbone that anchors the flight muscles.'},
-      {n:'Ilium & synsacrum',t:'fused hips and spine',a:[300,210],p:[292,160],d:'Vertebrae fused to the pelvis make a rigid frame for walking all day and for laying eggs.'},
-      {n:'Pygostyle',t:'"parson\'s nose"',a:[213,180],p:[168,150],d:'Fused tail bones that anchor the tail feathers. It replaced the long bony tail of dinosaurs.'},
-      {n:'Ischium & pubis',t:'rear hip bones',a:[258,266],p:[198,292],d:'The pubis is a thin rod pointing backward. The gap between the two pubic bones widens when a hen is laying, and keepers check it by touch.'},
-      {n:'Femur',t:'thigh bone',a:[326,262],p:[240,332],d:'Short and held almost horizontally, hidden inside the body feathers.'},
-      {n:'Tibia & fibula',t:'drumstick bones',a:[353,340],p:[410,394],d:'The tibia is fused with ankle bones (tibiotarsus). The fibula is a thin splint beside it.'},
-      {n:'Metatarsus',t:'the shank',a:[352,420],p:[290,440],d:'Fused foot bones, so chickens walk on their toes.'}]}}
+      {n:'Skull',t:'light and thin',a:[375,55],p:[330,25],d:'Paper-thin bone with air spaces keeps the head light. The eye socket takes up much of it.'},
+      {n:'Beak bones',t:'incisive & mandible',a:[420,72],p:[480,110],d:'The upper beak is built on the incisive (premaxilla) bone, the lower on the mandible. A small quadrate bone lets the upper beak flex up when the mouth opens.'},
+      {n:'Neck vertebrae',t:'14 cervical bones',a:[385,155],p:[470,215],d:'Twice as many as yours, in an S-curve. That lets a chicken hold its head perfectly still while its body moves. The first two are the atlas and epistropheus (axis).'},
+      {n:'Wing bones',t:'humerus, radius, ulna',a:[265,130],p:[130,120],d:'Raised here to show them. Same plan as your arm: humerus, then radius and ulna, then fused hand bones (metacarpus) and phalanges. The humerus is hollow and filled with air.'},
+      {n:'Scapula',t:'shoulder blade',a:[255,205],p:[310,140],d:'A thin, sword-shaped bone lying along the ribs.'},
+      {n:'Clavicle & coracoid',t:'wishbone and strut',a:[345,240],p:[480,250],d:'The two clavicles fuse into the wishbone (furcula), which flexes like a spring. The coracoid is a strong strut from shoulder to breastbone.'},
+      {n:'Breast muscle',t:'pectoralis major',a:[320,285],p:[500,300],d:'Pulls the wing down. White meat: built for short, explosive bursts, with little oxygen-storing myoglobin.'},
+      {n:'Keel',t:'sternum',a:[280,330],p:[400,390],d:'A deep blade on the breastbone that anchors the flight muscles.'},
+      {n:'Ilium & synsacrum',t:'fused hips and spine',a:[215,222],p:[160,180],d:'Vertebrae fused to the pelvis make a rigid frame for walking all day and for laying eggs.'},
+      {n:'Pygostyle',t:'"parson\'s nose"',a:[140,260],p:[100,220],d:'Fused tail bones that anchor the tail feathers. It replaced the long bony tail of dinosaurs.'},
+      {n:'Ischium & pubis',t:'rear hip bones',a:[185,280],p:[130,320],d:'The pubis is a thin rod pointing backward. The gap between the two pubic bones widens when a hen is laying, and keepers check it by touch.'},
+      {n:'Femur',t:'thigh bone',a:[250,255],p:[190,332],d:'Short and held almost horizontally, hidden inside the body feathers.'},
+      {n:'Tibia & fibula',t:'drumstick bones',a:[232,320],p:[160,385],d:'The tibia is fused with ankle bones (tibiotarsus). The fibula is a thin splint beside it.'},
+      {n:'Metatarsus',t:'the shank',a:[285,410],p:[360,420],d:'Fused foot bones, so chickens walk on their toes.'}]}}
 };
 
 /* ---------- anatomy UI ---------- */
