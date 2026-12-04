@@ -885,8 +885,8 @@ const CHICK={
 /* Chick plates: images/anatomy/chick-outside.webp and chick-skeleton.webp. */
 function chickOuter(){return plateImg('images/anatomy/chick-outside.webp')+scale(70,'2 cm');}
 function chickInner(){return plateImg('images/anatomy/chick-skeleton.webp')+scale(70,'2 cm');}
-/* Adult skeleton plate: images/anatomy/chicken-skeleton.webp (square, centered on the plate). */
-function henInner(){return plateImg('images/anatomy/chicken-skeleton.webp')+scale(100,'10 cm');}
+/* Adult skeleton plate: images/anatomy/chicken-skeleton.webp. */
+function henInner(){return plateImg('images/anatomy/chicken-skeleton.webp')+scale(110,'10 cm');}
 
 /* ---------- breeds ---------- */
 const BREEDS=[
@@ -1072,20 +1072,20 @@ const STAGES={
       {n:'Spur',t:'bone plus keratin',a:[325,430],p:[380,440],d:'A sharp point on the back of the leg with a bony core. It keeps growing, so you can roughly age a rooster by its spurs.'},
       {n:'Toes & claws',t:'',a:[220,465],p:[262,505],d:'Same four toes as a hen, used for scratching and for holding a perch.'}]},
     inner:{draw:henInner,parts:[
-      {n:'Skull',t:'light and thin',a:[375,55],p:[330,25],d:'Paper-thin bone with air spaces keeps the head light. The eye socket takes up much of it.'},
-      {n:'Beak bones',t:'incisive & mandible',a:[420,72],p:[480,110],d:'The upper beak is built on the incisive (premaxilla) bone, the lower on the mandible. A small quadrate bone lets the upper beak flex up when the mouth opens.'},
-      {n:'Neck vertebrae',t:'14 cervical bones',a:[385,155],p:[470,215],d:'Twice as many as yours, in an S-curve. That lets a chicken hold its head perfectly still while its body moves. The first two are the atlas and epistropheus (axis).'},
-      {n:'Wing bones',t:'humerus, radius, ulna',a:[265,130],p:[130,120],d:'Raised here to show them. Same plan as your arm: humerus, then radius and ulna, then fused hand bones (metacarpus) and phalanges. The humerus is hollow and filled with air.'},
-      {n:'Scapula',t:'shoulder blade',a:[255,205],p:[310,140],d:'A thin, sword-shaped bone lying along the ribs.'},
-      {n:'Clavicle & coracoid',t:'wishbone and strut',a:[345,240],p:[480,250],d:'The two clavicles fuse into the wishbone (furcula), which flexes like a spring. The coracoid is a strong strut from shoulder to breastbone.'},
-      {n:'Breast muscle',t:'pectoralis major',a:[320,285],p:[500,300],d:'Pulls the wing down. White meat: built for short, explosive bursts, with little oxygen-storing myoglobin.'},
-      {n:'Keel',t:'sternum',a:[280,330],p:[400,390],d:'A deep blade on the breastbone that anchors the flight muscles.'},
-      {n:'Ilium & synsacrum',t:'fused hips and spine',a:[215,222],p:[160,180],d:'Vertebrae fused to the pelvis make a rigid frame for walking all day and for laying eggs.'},
-      {n:'Pygostyle',t:'"parson\'s nose"',a:[140,260],p:[100,220],d:'Fused tail bones that anchor the tail feathers. It replaced the long bony tail of dinosaurs.'},
-      {n:'Ischium & pubis',t:'rear hip bones',a:[185,280],p:[130,320],d:'The pubis is a thin rod pointing backward. The gap between the two pubic bones widens when a hen is laying, and keepers check it by touch.'},
-      {n:'Femur',t:'thigh bone',a:[250,255],p:[190,332],d:'Short and held almost horizontally, hidden inside the body feathers.'},
-      {n:'Tibia & fibula',t:'drumstick bones',a:[232,320],p:[160,385],d:'The tibia is fused with ankle bones (tibiotarsus). The fibula is a thin splint beside it.'},
-      {n:'Metatarsus',t:'the shank',a:[285,410],p:[360,420],d:'Fused foot bones, so chickens walk on their toes.'}]}}
+      {n:'Skull',t:'light and thin',a:[385,45],p:[320,22],d:'Paper-thin bone with air spaces keeps the head light. The eye socket takes up much of it.'},
+      {n:'Beak bones',t:'incisive & mandible',a:[470,58],p:[530,95],d:'The upper beak is built on the incisive (premaxilla) bone, the lower on the mandible. A small quadrate bone lets the upper beak flex up when the mouth opens.'},
+      {n:'Neck vertebrae',t:'14 cervical bones',a:[410,130],p:[500,170],d:'Twice as many as yours, in an S-curve. That lets a chicken hold its head perfectly still while its body moves. The first two are the atlas and epistropheus (axis).'},
+      {n:'Wing bones',t:'humerus, radius, ulna',a:[250,110],p:[160,130],d:'Raised here to show them. Same plan as your arm: humerus, then radius and ulna, then fused hand bones (metacarpus) and phalanges. The humerus is hollow and filled with air.'},
+      {n:'Scapula',t:'shoulder blade',a:[270,205],p:[320,135],d:'A thin, sword-shaped bone lying along the ribs.'},
+      {n:'Clavicle & coracoid',t:'wishbone and strut',a:[335,240],p:[470,250],d:'The two clavicles fuse into the wishbone (furcula), which flexes like a spring. The coracoid is a strong strut from shoulder to breastbone.'},
+      {n:'Breast muscle',t:'pectoralis major',a:[330,300],p:[470,320],d:'Pulls the wing down. White meat: built for short, explosive bursts, with little oxygen-storing myoglobin.'},
+      {n:'Keel',t:'sternum',a:[300,343],p:[390,405],d:'A deep blade on the breastbone that anchors the flight muscles.'},
+      {n:'Ilium & synsacrum',t:'fused hips and spine',a:[220,220],p:[170,180],d:'Vertebrae fused to the pelvis make a rigid frame for walking all day and for laying eggs.'},
+      {n:'Pygostyle',t:'"parson\'s nose"',a:[100,278],p:[60,240],d:'Fused tail bones that anchor the tail feathers. It replaced the long bony tail of dinosaurs.'},
+      {n:'Ischium & pubis',t:'rear hip bones',a:[150,310],p:[90,340],d:'The pubis is a thin rod pointing backward. The gap between the two pubic bones widens when a hen is laying, and keepers check it by touch.'},
+      {n:'Femur',t:'thigh bone',a:[220,270],p:[170,345],d:'Short and held almost horizontally, hidden inside the body feathers.'},
+      {n:'Tibia & fibula',t:'drumstick bones',a:[220,338],p:[130,390],d:'The tibia is fused with ankle bones (tibiotarsus). The fibula is a thin splint beside it.'},
+      {n:'Metatarsus',t:'the shank',a:[195,420],p:[110,450],d:'Fused foot bones, so chickens walk on their toes.'}]}}
 };
 
 /* ---------- anatomy UI ---------- */
