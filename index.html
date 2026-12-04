@@ -833,18 +833,18 @@ function drawHen(b,sex){
 const f2=v=>v.toFixed(1);
 
 /* ---------- egg / embryo / chick drawings ---------- */
-/* Egg and chick plates are image files in images/anatomy/ (1184 x 1024).
+/* Egg and chick plates are image files in images/anatomy/ (square PNGs).
    They are placed over the whole 600 x 520 plate, so pin positions below are in plate units. */
 const plateImg=src=>`<image href="${src}" x="0" y="0" width="600" height="520" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>`;
-function eggOuter(){return plateImg('images/anatomy/egg-outside.webp')+scale(64,'1 cm');}
-function eggInner(){return plateImg('images/anatomy/egg-cross-section.webp')+scale(82,'1 cm');}
-/* Day-14 embryo plate (a third view of the egg): images/anatomy/egg-embryo-day14.webp. */
-function embryoView(){return plateImg('images/anatomy/egg-embryo-day14.webp')+scale(90,'1 cm');}
-/* Chick plates: images/anatomy/chick-outside.webp and chick-skeleton.webp. */
-function chickOuter(){return plateImg('images/anatomy/chick-outside.webp')+scale(70,'2 cm');}
-function chickInner(){return plateImg('images/anatomy/chick-skeleton.webp')+scale(70,'2 cm');}
-/* Adult skeleton plate: images/anatomy/chicken-skeleton.webp. */
-function henInner(){return plateImg('images/anatomy/chicken-skeleton.webp')+scale(110,'10 cm');}
+function eggOuter(){return plateImg('images/anatomy/egg-outside.png')+scale(64,'1 cm');}
+function eggInner(){return plateImg('images/anatomy/egg-cross-section.png')+scale(70,'1 cm');}
+/* Day-14 embryo plate (a third view of the egg): images/anatomy/egg-embryo-day14.png. */
+function embryoView(){return plateImg('images/anatomy/egg-embryo-day14.png')+scale(73,'1 cm');}
+/* Chick plates: images/anatomy/chick-outside.png and chick-skeleton.png. */
+function chickOuter(){return plateImg('images/anatomy/chick-outside.png')+scale(61,'2 cm');}
+function chickInner(){return plateImg('images/anatomy/chick-skeleton.png')+scale(46,'2 cm');}
+/* Adult skeleton plate: images/anatomy/chicken-skeleton.png. */
+function henInner(){return plateImg('images/anatomy/chicken-skeleton.png')+scale(95,'10 cm');}
 
 /* ---------- breeds ---------- */
 const BREEDS=[
@@ -951,96 +951,96 @@ const FPATTERNS=[
 
 /* ---------- anatomy data ---------- */
 /* Adult plates use the Rhode Island Red pictures from the Field Guide (square images, centered on the plate). */
-const henOuter=()=>plateImg('images/field-guide/rhode-island-red-hen.png')+scale(80,'10 cm');
-const rooOuter=()=>plateImg('images/field-guide/rhode-island-red-rooster.png')+scale(80,'10 cm');
+const henOuter=()=>plateImg('images/field-guide/rhode-island-red-hen.png')+scale(67,'10 cm');
+const rooOuter=()=>plateImg('images/field-guide/rhode-island-red-rooster.png')+scale(81,'10 cm');
 const STAGES={
   egg:{name:'Fresh egg',cap:'fig. 1 · Brown egg, freshly laid',kv:[['58 g','typical mass'],['37.5 °C','to incubate'],['21 days','until hatch']],
     outer:{draw:eggOuter,parts:[
-      {n:'Shell',t:'calcium carbonate',a:[168,262],p:[96,238],d:'About 95% calcium carbonate. A hen moves roughly 2 g of calcium into each shell, and some of it comes from a special reserve inside her own bones.'},
-      {n:'Pores',t:'7,000–17,000 per egg',a:[352,170],p:[470,112],d:'Thousands of tiny pores let oxygen in and carbon dioxide and water vapor out. A developing chick breathes through the shell for three weeks.'},
-      {n:'Cuticle',t:'the "bloom"',a:[318,64],p:[366,30],d:'A thin protein coat over the shell that seals the pores against bacteria. Washing eggs strips it off, which is why washed eggs need refrigeration.'},
-      {n:'Shell color',t:'protoporphyrin',a:[262,356],p:[150,412],d:'Brown pigment is painted on in the last hours inside the shell gland. Color depends on breed. Inside, brown and white eggs are the same.'},
-      {n:'Blunt end',t:'air cell side',a:[300,460],p:[392,496],d:'The air cell forms here as the egg cools after laying. Store eggs blunt end up so the yolk stays centered and away from the air.'}]},
+      {n:'Shell',t:'calcium carbonate',a:[167,262],p:[95,238],d:'About 95% calcium carbonate. A hen moves roughly 2 g of calcium into each shell, and some of it comes from a special reserve inside her own bones.'},
+      {n:'Pores',t:'7,000–17,000 per egg',a:[351,170],p:[469,112],d:'Thousands of tiny pores let oxygen in and carbon dioxide and water vapor out. A developing chick breathes through the shell for three weeks.'},
+      {n:'Cuticle',t:'the "bloom"',a:[317,64],p:[365,30],d:'A thin protein coat over the shell that seals the pores against bacteria. Washing eggs strips it off, which is why washed eggs need refrigeration.'},
+      {n:'Shell color',t:'protoporphyrin',a:[261,357],p:[149,413],d:'Brown pigment is painted on in the last hours inside the shell gland. Color depends on breed. Inside, brown and white eggs are the same.'},
+      {n:'Blunt end',t:'air cell side',a:[299,461],p:[391,497],d:'The air cell forms here as the egg cools after laying. Store eggs blunt end up so the yolk stays centered and away from the air.'}]},
     inner:{draw:eggInner,parts:[
-      {n:'Shell membranes',t:'two keratin layers',a:[133,253],p:[60,222],d:'Two thin membranes line the shell. They stop bacteria and hold the egg together, then split apart at the blunt end to form the air cell.'},
-      {n:'Air cell',t:'first breath',a:[284,446],p:[440,500],d:'On day 19 or 20 the chick pokes its beak into this pocket and takes its first breath of air, before it ever cracks the shell.'},
-      {n:'Thin albumen',t:'outer white',a:[150,350],p:[60,390],d:'The runny outer white. It cushions the yolk and holds most of the egg\'s water.'},
-      {n:'Thick albumen',t:'inner white',a:[212,150],p:[60,150],d:'A firmer gel around the yolk, rich in protein and antibacterial enzymes such as lysozyme. It thins as an egg ages, so fresh eggs fry up tall.'},
-      {n:'Chalazae',t:'yolk anchors',a:[294,122],p:[400,70],d:'Twisted cords of protein that hold the yolk in the middle, like a hammock. The yolk can spin so the germinal disc always floats to the top.'},
-      {n:'Germinal disc',t:'blastoderm',a:[246,203],p:[190,40],d:'The small white spot where an embryo begins. In a fertilized egg it already holds tens of thousands of cells when the egg is laid.'},
-      {n:'Yolk',t:'vitellus',a:[329,304],p:[500,300],d:'Fat, protein and vitamins for the whole incubation. It is laid down in daily rings of light and dark yolk, a bit like tree rings.'}]}},
+      {n:'Shell membranes',t:'two keratin layers',a:[158,253],p:[96,227],d:'Two thin membranes line the shell. They stop bacteria and hold the egg together, then split apart at the blunt end to form the air cell.'},
+      {n:'Air cell',t:'first breath',a:[286,417],p:[419,463],d:'On day 19 or 20 the chick pokes its beak into this pocket and takes its first breath of air, before it ever cracks the shell.'},
+      {n:'Thin albumen',t:'outer white',a:[173,336],p:[96,370],d:'The runny outer white. It cushions the yolk and holds most of the egg\'s water.'},
+      {n:'Thick albumen',t:'inner white',a:[225,166],p:[96,166],d:'A firmer gel around the yolk, rich in protein and antibacterial enzymes such as lysozyme. It thins as an egg ages, so fresh eggs fry up tall.'},
+      {n:'Chalazae',t:'yolk anchors',a:[295,142],p:[385,98],d:'Twisted cords of protein that hold the yolk in the middle, like a hammock. The yolk can spin so the germinal disc always floats to the top.'},
+      {n:'Germinal disc',t:'blastoderm',a:[254,211],p:[207,72],d:'The small white spot where an embryo begins. In a fertilized egg it already holds tens of thousands of cells when the egg is laid.'},
+      {n:'Yolk',t:'vitellus',a:[325,296],p:[470,293],d:'Fat, protein and vitamins for the whole incubation. It is laid down in daily rings of light and dark yolk, a bit like tree rings.'}]}},
   /* Not a separate stage: shown as the egg's third view ("Embryo" button) */
   embryo:{name:'Embryo, day 14',cap:'fig. 2 · Incubated egg, day 14',kv:[['Day 14','of 21'],['Day 2','first heartbeat'],['~12%','egg mass lost as water by hatch']],
     view:{draw:embryoView,parts:[
-      {n:'Embryo',t:'curled, head down',a:[230,250],p:[60,180],d:'Feathers, beak and claws are forming. Over the next week it turns so its beak points toward the air cell, ready to hatch.'},
-      {n:'Eye',t:'biggest organ in the head',a:[320,165],p:[480,120],d:'A chick\'s eyes are huge from the start. At this stage each eye is larger than the brain.'},
-      {n:'Amnion',t:'water bag',a:[124,330],p:[50,290],d:'A sac of amniotic fluid that cushions the embryo, the same kind of membrane that surrounds human babies. It is what makes birds, reptiles and mammals amniotes.'},
-      {n:'Allantois',t:'lung and waste bag',a:[240,105],p:[120,70],d:'Collects waste and, pressed against the shell, swaps oxygen and carbon dioxide through the pores.'},
-      {n:'Blood vessels',t:'a lung inside the shell',a:[385,205],p:[540,230],d:'A web of vessels spreads just under the shell membranes. It picks up oxygen through the pores and works as the embryo\'s lung.'},
-      {n:'Yolk sac',t:'vitellus',a:[370,420],p:[540,430],d:'Shrinking as the embryo eats it. A cord of blood vessels links it to the belly. It is pulled inside just before hatching.'},
-      {n:'Albumen',t:'what\'s left of the white',a:[300,488],p:[400,506],d:'Most of the white has been used for water and protein. The rest is swallowed by the embryo before hatching.'},
-      {n:'Air space',t:'first breath here',a:[300,45],p:[410,28],d:'Much larger now. On day 19 or 20 the chick will poke into it and start breathing air.'}]}},
+      {n:'Embryo',t:'curled, head down',a:[246,251],p:[109,195],d:'Feathers, beak and claws are forming. Over the next week it turns so its beak points toward the air cell, ready to hatch.'},
+      {n:'Eye',t:'biggest organ in the head',a:[319,183],p:[448,147],d:'A chick\'s eyes are huge from the start. At this stage each eye is larger than the brain.'},
+      {n:'Amnion',t:'water bag',a:[161,316],p:[101,284],d:'A sac of amniotic fluid that cushions the embryo, the same kind of membrane that surrounds human babies. It is what makes birds, reptiles and mammals amniotes.'},
+      {n:'Allantois',t:'lung and waste bag',a:[254,134],p:[157,106],d:'Collects waste and, pressed against the shell, swaps oxygen and carbon dioxide through the pores.'},
+      {n:'Blood vessels',t:'a lung inside the shell',a:[371,215],p:[496,235],d:'A web of vessels spreads just under the shell membranes. It picks up oxygen through the pores and works as the embryo\'s lung.'},
+      {n:'Yolk sac',t:'vitellus',a:[359,388],p:[496,396],d:'Shrinking as the embryo eats it. A cord of blood vessels links it to the belly. It is pulled inside just before hatching.'},
+      {n:'Albumen',t:'what\'s left of the white',a:[302,443],p:[383,458],d:'Most of the white has been used for water and protein. The rest is swallowed by the embryo before hatching.'},
+      {n:'Air space',t:'first breath here',a:[302,86],p:[391,72],d:'Much larger now. On day 19 or 20 the chick will poke into it and start breathing air.'}]}},
   chick:{name:'Hatchling',cap:'fig. 3 · Chick, one day old',kv:[['40 g','about ⅔ of the egg'],['32–35 °C','needs warmth'],['~3 days','without food']],
     outer:{draw:chickOuter,parts:[
-      {n:'Egg tooth',t:'caruncle',a:[456,151],p:[520,120],d:'A hard tip on the beak used to pip through the shell on day 21. It falls off or is reabsorbed within a few days of hatching.'},
-      {n:'Eyes',t:'open at hatch',a:[402,133],p:[440,60],d:'Chicks hatch with open eyes and can peck accurately within hours. Biologists call this being precocial: born ready to go.'},
-      {n:'Natal down',t:'first feathers',a:[243,188],p:[200,110],d:'Fluffy down traps heat, but a chick cannot fully control its body temperature for its first weeks. It runs under the hen to warm up.'},
-      {n:'Wing',t:'feathers first',a:[253,228],p:[130,240],d:'Real feathers start on the wings within days. A chick can flutter-hop at about two weeks old.'},
-      {n:'Navel',t:'yolk sac scar',a:[284,324],p:[200,420],d:'Just before hatching, the chick pulls the leftover yolk into its belly. The navel seals over it.'},
-      {n:'Feet',t:'ready to walk',a:[324,405],p:[430,486],d:'Within hours a chick can walk, follow its mother and imprint on the first moving thing it sees.'}]},
+      {n:'Egg tooth',t:'caruncle',a:[436,165],p:[491,138],d:'A hard tip on the beak used to pip through the shell on day 21. It falls off or is reabsorbed within a few days of hatching.'},
+      {n:'Eyes',t:'open at hatch',a:[389,150],p:[422,86],d:'Chicks hatch with open eyes and can peck accurately within hours. Biologists call this being precocial: born ready to go.'},
+      {n:'Natal down',t:'first feathers',a:[250,198],p:[213,130],d:'Fluffy down traps heat, but a chick cannot fully control its body temperature for its first weeks. It runs under the hen to warm up.'},
+      {n:'Wing',t:'feathers first',a:[259,232],p:[152,243],d:'Real feathers start on the wings within days. A chick can flutter-hop at about two weeks old.'},
+      {n:'Navel',t:'yolk sac scar',a:[286,316],p:[213,399],d:'Just before hatching, the chick pulls the leftover yolk into its belly. The navel seals over it.'},
+      {n:'Feet',t:'ready to walk',a:[321,386],p:[413,457],d:'Within hours a chick can walk, follow its mother and imprint on the first moving thing it sees.'}]},
     inner:{draw:chickInner,parts:[
-      {n:'Skull',t:'still fusing',a:[380,35],p:[300,30],d:'Huge compared with the body. The skull bones have not fused yet, and the brain grows fast in the first weeks.'},
-      {n:'Eye socket',t:'orbit',a:[435,60],p:[520,130],d:'The eyes take up much of the head. Each eye is larger than the brain hemisphere behind it.'},
-      {n:'Keel',t:'mostly cartilage',a:[300,292],p:[420,340],d:'The breastbone keel is soft cartilage at hatch and turns to bone over months. Flight muscles stay small for now.'},
-      {n:'Yolk sac',t:'packed lunch',a:[205,298],p:[100,220],d:'The leftover yolk can feed a chick for up to three days. That is why newly hatched chicks can be shipped without food or water.'},
-      {n:'Leg muscles',t:'built to walk',a:[240,318],p:[140,372],d:'Legs are already strong at hatch, so the chick can forage beside the hen from day one.'},
-      {n:'Spine',t:'vertebral column',a:[290,175],p:[240,130],d:'A short neck for now. The neck lengthens fast as the chick grows into its adult proportions.'}]}},
+      {n:'Skull',t:'still fusing',a:[339,127],p:[287,124],d:'Huge compared with the body. The skull bones have not fused yet, and the brain grows fast in the first weeks.'},
+      {n:'Eye socket',t:'orbit',a:[375,143],p:[430,189],d:'The eyes take up much of the head. Each eye is larger than the brain hemisphere behind it.'},
+      {n:'Keel',t:'mostly cartilage',a:[287,295],p:[365,326],d:'The breastbone keel is soft cartilage at hatch and turns to bone over months. Flight muscles stay small for now.'},
+      {n:'Yolk sac',t:'packed lunch',a:[225,299],p:[156,248],d:'The leftover yolk can feed a chick for up to three days. That is why newly hatched chicks can be shipped without food or water.'},
+      {n:'Leg muscles',t:'built to walk',a:[248,312],p:[182,347],d:'Legs are already strong at hatch, so the chick can forage beside the hen from day one.'},
+      {n:'Spine',t:'vertebral column',a:[280,218],p:[248,189],d:'A short neck for now. The neck lengthens fast as the chick grows into its adult proportions.'}]}},
   chicken:{name:'Adult hen',cap:'fig. 4 · Rhode Island Red',kv:[['2–3 kg','hen; roosters 3–4 kg'],['41 °C','body temperature'],['~300','eggs a year, modern layer']],
     hen:{draw:henOuter,parts:[
-      {n:'Comb',t:'single comb',a:[430,50],p:[380,22],d:'Bare, blood-rich skin that releases heat. A hen\'s comb is smaller than a rooster\'s and turns bright red when she is laying.'},
-      {n:'Eye',t:'sees ultraviolet',a:[429,86],p:[520,60],d:'Chickens have four kinds of color cones plus "double cones", and can see ultraviolet light.'},
-      {n:'Beak',t:'keratin over bone',a:[462,100],p:[540,105],d:'Grows all the time and is worn down by pecking. The tip is packed with touch receptors for sorting seeds from grit.'},
-      {n:'Wattles',t:'heat and signals',a:[438,125],p:[520,150],d:'Help cool the bird. Smaller on hens than on roosters.'},
-      {n:'Earlobe',t:'egg color clue',a:[414,95],p:[330,60],d:'A rough rule breeders use: red earlobes often mean brown eggs, white earlobes often mean white eggs.'},
-      {n:'Hackle',t:'neck feathers',a:[410,160],p:[300,120],d:'Neck feathers with rounded tips on a hen. They flare out when she is threatened.'},
-      {n:'Back',t:'',a:[270,195],p:[250,150],d:'Broad and flat on a laying hen, giving room for the egg-making organs inside.'},
-      {n:'Wing',t:'short-burst flight',a:[260,250],p:[60,250],d:'Chickens can fly short distances to escape or reach a roost. The record flight lasted 13 seconds.'},
-      {n:'Tail feathers',t:'fan-shaped',a:[115,165],p:[60,110],d:'A hen\'s tail is a neat fan, held fairly upright. No sickle feathers.'},
-      {n:'Fluff',t:'soft underfeathers',a:[190,345],p:[110,370],d:'Downy feathers around the vent and thighs keep the hen warm and cover her eggs when she sits on the nest.'},
-      {n:'Hock joint',t:'the ankle',a:[262,385],p:[150,410],d:'Looks like a backward knee, but it is the ankle. The real knee is hidden in the feathers.'},
-      {n:'Shank',t:'scaled leg',a:[300,430],p:[380,420],d:'Fused foot bones covered in scales, a reminder of reptile ancestors. Its color is set by breed.'},
-      {n:'Toes & claws',t:'four toes',a:[330,465],p:[430,494],d:'Three toes forward, one back. The claws are used for scratching up food from the ground.'}]},
+      {n:'Comb',t:'single comb',a:[427,83],p:[385,59],d:'Bare, blood-rich skin that releases heat. A hen\'s comb is smaller than a rooster\'s and turns bright red when she is laying.'},
+      {n:'Eye',t:'sees ultraviolet',a:[426,113],p:[503,91],d:'Chickens have four kinds of color cones plus "double cones", and can see ultraviolet light.'},
+      {n:'Beak',t:'keratin over bone',a:[454,125],p:[520,129],d:'Grows all the time and is worn down by pecking. The tip is packed with touch receptors for sorting seeds from grit.'},
+      {n:'Wattles',t:'heat and signals',a:[434,146],p:[503,167],d:'Help cool the bird. Smaller on hens than on roosters.'},
+      {n:'Earlobe',t:'egg color clue',a:[414,121],p:[343,91],d:'A rough rule breeders use: red earlobes often mean brown eggs, white earlobes often mean white eggs.'},
+      {n:'Hackle',t:'neck feathers',a:[410,175],p:[318,142],d:'Neck feathers with rounded tips on a hen. They flare out when she is threatened.'},
+      {n:'Back',t:'',a:[293,205],p:[276,167],d:'Broad and flat on a laying hen, giving room for the egg-making organs inside.'},
+      {n:'Wing',t:'short-burst flight',a:[284,251],p:[116,251],d:'Chickens can fly short distances to escape or reach a roost. The record flight lasted 13 seconds.'},
+      {n:'Tail feathers',t:'fan-shaped',a:[162,180],p:[116,133],d:'A hen\'s tail is a neat fan, held fairly upright. No sickle feathers.'},
+      {n:'Fluff',t:'soft underfeathers',a:[225,331],p:[158,352],d:'Downy feathers around the vent and thighs keep the hen warm and cover her eggs when she sits on the nest.'},
+      {n:'Hock joint',t:'the ankle',a:[286,365],p:[192,386],d:'Looks like a backward knee, but it is the ankle. The real knee is hidden in the feathers.'},
+      {n:'Shank',t:'scaled leg',a:[318,403],p:[385,394],d:'Fused foot bones covered in scales, a reminder of reptile ancestors. Its color is set by breed.'},
+      {n:'Toes & claws',t:'four toes',a:[343,432],p:[427,457],d:'Three toes forward, one back. The claws are used for scratching up food from the ground.'}]},
     rooster:{draw:rooOuter,parts:[
-      {n:'Comb',t:'large, deep red',a:[165,75],p:[230,40],d:'Much bigger than a hen\'s. Its size and color signal health and testosterone to hens and rivals.'},
-      {n:'Wattles',t:'long and swinging',a:[150,150],p:[60,180],d:'Roosters shake their wattles while calling hens over to food, a display called tidbitting.'},
-      {n:'Hackle',t:'pointed neck feathers',a:[200,160],p:[260,120],d:'Long, pointed, glossy feathers. Pointed hackles are one of the surest ways to tell a young rooster from a hen.'},
-      {n:'Cape',t:'',a:[230,215],p:[262,175],d:'Where the hackle drapes over the shoulders and the top of the back.'},
-      {n:'Shoulder',t:'',a:[200,260],p:[50,270],d:'The front edge of the wing where it meets the body, tucked under the hackle.'},
-      {n:'Wing bow',t:'',a:[240,290],p:[60,320],d:'The upper front of the folded wing, often a brighter color on roosters.'},
-      {n:'Back',t:'',a:[300,232],p:[336,192],d:'Shorter and narrower than a hen\'s, sloping down into the saddle.'},
-      {n:'Saddle',t:'pointed back feathers',a:[375,220],p:[560,190],d:'Long pointed feathers on the lower back that hang over the wing tips. Hens\' saddle feathers are short and round.'},
-      {n:'Sickle feathers',t:'curved tail feathers',a:[460,190],p:[530,130],d:'The long curved feathers that arch over the tail. Only roosters grow them.'},
-      {n:'Main tail',t:'',a:[445,240],p:[540,250],d:'The straight tail feathers underneath the sickles, the same set a hen has.'},
-      {n:'Lesser sickles',t:'',a:[410,270],p:[520,310],d:'Shorter curved feathers at the sides of the tail.'},
-      {n:'Fluff',t:'',a:[330,370],p:[400,400],d:'Soft downy feathers around the thighs and vent.'},
-      {n:'Hock joint',t:'the ankle',a:[258,405],p:[140,395],d:'Looks like a backward knee, but it is the ankle.'},
-      {n:'Spur',t:'bone plus keratin',a:[325,430],p:[380,440],d:'A sharp point on the back of the leg with a bony core. It keeps growing, so you can roughly age a rooster by its spurs.'},
-      {n:'Toes & claws',t:'',a:[220,465],p:[262,505],d:'Same four toes as a hen, used for scratching and for holding a perch.'}]},
+      {n:'Comb',t:'large, deep red',a:[438,58],p:[371,22],d:'Much bigger than a hen\'s. Its size and color signal health and testosterone to hens and rivals.'},
+      {n:'Wattles',t:'long and swinging',a:[453,134],p:[544,165],d:'Roosters shake their wattles while calling hens over to food, a display called tidbitting.'},
+      {n:'Hackle',t:'pointed neck feathers',a:[402,145],p:[341,104],d:'Long, pointed, glossy feathers. Pointed hackles are one of the surest ways to tell a young rooster from a hen.'},
+      {n:'Cape',t:'',a:[371,201],p:[339,160],d:'Where the hackle drapes over the shoulders and the top of the back.'},
+      {n:'Shoulder',t:'',a:[402,246],p:[555,257],d:'The front edge of the wing where it meets the body, tucked under the hackle.'},
+      {n:'Wing bow',t:'',a:[361,277],p:[544,307],d:'The upper front of the folded wing, often a brighter color on roosters.'},
+      {n:'Back',t:'',a:[300,218],p:[263,177],d:'Shorter and narrower than a hen\'s, sloping down into the saddle.'},
+      {n:'Saddle',t:'pointed back feathers',a:[224,206],p:[35,175],d:'Long pointed feathers on the lower back that hang over the wing tips. Hens\' saddle feathers are short and round.'},
+      {n:'Sickle feathers',t:'curved tail feathers',a:[137,175],p:[66,114],d:'The long curved feathers that arch over the tail. Only roosters grow them.'},
+      {n:'Main tail',t:'',a:[152,226],p:[56,236],d:'The straight tail feathers underneath the sickles, the same set a hen has.'},
+      {n:'Lesser sickles',t:'',a:[188,257],p:[76,297],d:'Shorter curved feathers at the sides of the tail.'},
+      {n:'Fluff',t:'',a:[270,358],p:[198,389],d:'Soft downy feathers around the thighs and vent.'},
+      {n:'Hock joint',t:'the ankle',a:[343,394],p:[463,384],d:'Looks like a backward knee, but it is the ankle.'},
+      {n:'Spur',t:'bone plus keratin',a:[275,419],p:[219,430],d:'A sharp point on the back of the leg with a bony core. It keeps growing, so you can roughly age a rooster by its spurs.'},
+      {n:'Toes & claws',t:'',a:[382,455],p:[339,496],d:'Same four toes as a hen, used for scratching and for holding a perch.'}]},
     inner:{draw:henInner,parts:[
-      {n:'Skull',t:'light and thin',a:[385,45],p:[320,22],d:'Paper-thin bone with air spaces keeps the head light. The eye socket takes up much of it.'},
-      {n:'Beak bones',t:'incisive & mandible',a:[470,58],p:[530,95],d:'The upper beak is built on the incisive (premaxilla) bone, the lower on the mandible. A small quadrate bone lets the upper beak flex up when the mouth opens.'},
-      {n:'Neck vertebrae',t:'14 cervical bones',a:[410,130],p:[500,170],d:'Twice as many as yours, in an S-curve. That lets a chicken hold its head perfectly still while its body moves. The first two are the atlas and epistropheus (axis).'},
-      {n:'Wing bones',t:'humerus, radius, ulna',a:[250,110],p:[160,130],d:'Raised here to show them. Same plan as your arm: humerus, then radius and ulna, then fused hand bones (metacarpus) and phalanges. The humerus is hollow and filled with air.'},
-      {n:'Scapula',t:'shoulder blade',a:[270,205],p:[320,135],d:'A thin, sword-shaped bone lying along the ribs.'},
-      {n:'Clavicle & coracoid',t:'wishbone and strut',a:[335,240],p:[470,250],d:'The two clavicles fuse into the wishbone (furcula), which flexes like a spring. The coracoid is a strong strut from shoulder to breastbone.'},
-      {n:'Breast muscle',t:'pectoralis major',a:[330,300],p:[470,320],d:'Pulls the wing down. White meat: built for short, explosive bursts, with little oxygen-storing myoglobin.'},
-      {n:'Keel',t:'sternum',a:[300,343],p:[390,405],d:'A deep blade on the breastbone that anchors the flight muscles.'},
-      {n:'Ilium & synsacrum',t:'fused hips and spine',a:[220,220],p:[170,180],d:'Vertebrae fused to the pelvis make a rigid frame for walking all day and for laying eggs.'},
-      {n:'Pygostyle',t:'"parson\'s nose"',a:[100,278],p:[60,240],d:'Fused tail bones that anchor the tail feathers. It replaced the long bony tail of dinosaurs.'},
-      {n:'Ischium & pubis',t:'rear hip bones',a:[150,310],p:[90,340],d:'The pubis is a thin rod pointing backward. The gap between the two pubic bones widens when a hen is laying, and keepers check it by touch.'},
-      {n:'Femur',t:'thigh bone',a:[220,270],p:[170,345],d:'Short and held almost horizontally, hidden inside the body feathers.'},
-      {n:'Tibia & fibula',t:'drumstick bones',a:[220,338],p:[130,390],d:'The tibia is fused with ankle bones (tibiotarsus). The fibula is a thin splint beside it.'},
-      {n:'Metatarsus',t:'the shank',a:[195,420],p:[110,450],d:'Fused foot bones, so chickens walk on their toes.'}]}}
+      {n:'Skull',t:'light and thin',a:[382,74],p:[326,55],d:'Paper-thin bone with air spaces keeps the head light. The eye socket takes up much of it.'},
+      {n:'Beak bones',t:'incisive & mandible',a:[455,86],p:[507,118],d:'The upper beak is built on the incisive (premaxilla) bone, the lower on the mandible. A small quadrate bone lets the upper beak flex up when the mouth opens.'},
+      {n:'Neck vertebrae',t:'14 cervical bones',a:[403,148],p:[481,183],d:'Twice as many as yours, in an S-curve. That lets a chicken hold its head perfectly still while its body moves. The first two are the atlas and epistropheus (axis).'},
+      {n:'Wing bones',t:'humerus, radius, ulna',a:[265,131],p:[187,148],d:'Raised here to show them. Same plan as your arm: humerus, then radius and ulna, then fused hand bones (metacarpus) and phalanges. The humerus is hollow and filled with air.'},
+      {n:'Scapula',t:'shoulder blade',a:[282,213],p:[326,152],d:'A thin, sword-shaped bone lying along the ribs.'},
+      {n:'Clavicle & coracoid',t:'wishbone and strut',a:[339,243],p:[455,252],d:'The two clavicles fuse into the wishbone (furcula), which flexes like a spring. The coracoid is a strong strut from shoulder to breastbone.'},
+      {n:'Breast muscle',t:'pectoralis major',a:[334,295],p:[455,312],d:'Pulls the wing down. White meat: built for short, explosive bursts, with little oxygen-storing myoglobin.'},
+      {n:'Keel',t:'sternum',a:[308,332],p:[386,386],d:'A deep blade on the breastbone that anchors the flight muscles.'},
+      {n:'Ilium & synsacrum',t:'fused hips and spine',a:[239,226],p:[196,191],d:'Vertebrae fused to the pelvis make a rigid frame for walking all day and for laying eggs.'},
+      {n:'Pygostyle',t:'"parson\'s nose"',a:[135,276],p:[101,243],d:'Fused tail bones that anchor the tail feathers. It replaced the long bony tail of dinosaurs.'},
+      {n:'Ischium & pubis',t:'rear hip bones',a:[179,304],p:[127,330],d:'The pubis is a thin rod pointing backward. The gap between the two pubic bones widens when a hen is laying, and keepers check it by touch.'},
+      {n:'Femur',t:'thigh bone',a:[239,269],p:[196,334],d:'Short and held almost horizontally, hidden inside the body feathers.'},
+      {n:'Tibia & fibula',t:'drumstick bones',a:[239,328],p:[161,373],d:'The tibia is fused with ankle bones (tibiotarsus). The fibula is a thin splint beside it.'},
+      {n:'Metatarsus',t:'the shank',a:[218,399],p:[144,425],d:'Fused foot bones, so chickens walk on their toes.'}]}}
 };
 
 /* ---------- anatomy UI ---------- */

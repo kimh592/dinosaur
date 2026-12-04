@@ -10,7 +10,7 @@ An interactive field notebook about the chicken (*Gallus gallus domesticus*), ma
 - **Intelligence:** a quiz written from a chicken's point of view
 - **Relationships:** how chickens connect to the environment and to people
 
-The whole site is a single `index.html` file, plus the Field Guide pictures in `images/field-guide/` (see [the list of file names](images/field-guide/FILE-NAMES.md)) and the egg and chick plates on the Anatomy page in `images/anatomy/` (`egg-outside.webp`, `egg-cross-section.webp`, `egg-embryo-day14.webp`, `chick-outside.webp`, `chick-skeleton.webp`, `chicken-skeleton.webp`). It has no build step and no dependencies. Fonts load from Google Fonts.
+The whole site is a single `index.html` file, plus the Field Guide pictures in `images/field-guide/` (see [the list of file names](images/field-guide/FILE-NAMES.md)) and the egg and chick plates on the Anatomy page in `images/anatomy/` (`egg-outside.png`, `egg-cross-section.png`, `egg-embryo-day14.png`, `chick-outside.png`, `chick-skeleton.png`, `chicken-skeleton.png`). It has no build step and no dependencies. Fonts load from Google Fonts.
 
 ## Publish with GitHub Pages
 
