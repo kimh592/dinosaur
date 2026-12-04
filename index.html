@@ -1026,8 +1026,9 @@ const FPATTERNS=[
 ];
 
 /* ---------- anatomy data ---------- */
-const henOuter=()=>drawHen(BREEDS[2],'hen')+scale(100,'10 cm');
-const rooOuter=()=>drawHen(BREEDS[2],'rooster')+scale(100,'10 cm');
+/* Adult plates use the Rhode Island Red pictures from the Field Guide (square images, centered on the plate). */
+const henOuter=()=>plateImg('images/field-guide/rhode-island-red-hen.png')+scale(80,'10 cm');
+const rooOuter=()=>plateImg('images/field-guide/rhode-island-red-rooster.png')+scale(80,'10 cm');
 const STAGES={
   egg:{name:'Fresh egg',cap:'fig. 1 · Brown egg, freshly laid',kv:[['58 g','typical mass'],['37.5 °C','to incubate'],['21 days','until hatch']],
     outer:{draw:eggOuter,parts:[
@@ -1075,35 +1076,35 @@ const STAGES={
       {n:'Spine',t:'vertebral column',a:[284,167],p:[240,110],d:'A short neck for now. The neck lengthens fast as the chick grows into its adult proportions.'}]}},
   chicken:{name:'Adult hen',cap:'fig. 4 · Rhode Island Red',kv:[['2–3 kg','hen; roosters 3–4 kg'],['41 °C','body temperature'],['~300','eggs a year, modern layer']],
     hen:{draw:henOuter,parts:[
-      {n:'Comb',t:'single comb',a:[482,80],p:[470,36],d:'Bare, blood-rich skin that releases heat. A hen\'s comb is smaller than a rooster\'s and turns bright red when she is laying.'},
-      {n:'Eye',t:'sees ultraviolet',a:[486,104],p:[548,66],d:'Chickens have four kinds of color cones plus "double cones", and can see ultraviolet light.'},
-      {n:'Beak',t:'keratin over bone',a:[520,112],p:[562,110],d:'Grows all the time and is worn down by pecking. The tip is packed with touch receptors for sorting seeds from grit.'},
-      {n:'Wattles',t:'heat and signals',a:[504,146],p:[552,164],d:'Help cool the bird. Smaller on hens than on roosters.'},
-      {n:'Earlobe',t:'egg color clue',a:[466,117],p:[424,88],d:'A rough rule breeders use: red earlobes often mean brown eggs, white earlobes often mean white eggs.'},
-      {n:'Hackle',t:'neck feathers',a:[454,170],p:[400,138],d:'Neck feathers with rounded tips on a hen. They flare out when she is threatened.'},
-      {n:'Back',t:'',a:[330,214],p:[326,164],d:'Broad and flat on a laying hen, giving room for the egg-making organs inside.'},
-      {n:'Wing',t:'short-burst flight',a:[350,272],p:[262,166],d:'Chickens can fly short distances to escape or reach a roost. The record flight lasted 13 seconds.'},
-      {n:'Tail feathers',t:'fan-shaped',a:[150,130],p:[108,62],d:'A hen\'s tail is a neat fan, held fairly upright. No sickle feathers.'},
-      {n:'Fluff',t:'soft underfeathers',a:[268,318],p:[208,350],d:'Downy feathers around the vent and thighs keep the hen warm and cover her eggs when she sits on the nest.'},
-      {n:'Hock joint',t:'the ankle',a:[352,394],p:[290,404],d:'Looks like a backward knee, but it is the ankle. The real knee is hidden in the feathers.'},
-      {n:'Shank',t:'scaled leg',a:[352,426],p:[288,446],d:'Fused foot bones covered in scales, a reminder of reptile ancestors. Its color is set by breed.'},
-      {n:'Toes & claws',t:'four toes',a:[392,464],p:[444,494],d:'Three toes forward, one back. The claws are used for scratching up food from the ground.'}]},
+      {n:'Comb',t:'single comb',a:[430,50],p:[380,22],d:'Bare, blood-rich skin that releases heat. A hen\'s comb is smaller than a rooster\'s and turns bright red when she is laying.'},
+      {n:'Eye',t:'sees ultraviolet',a:[429,86],p:[520,60],d:'Chickens have four kinds of color cones plus "double cones", and can see ultraviolet light.'},
+      {n:'Beak',t:'keratin over bone',a:[462,100],p:[540,105],d:'Grows all the time and is worn down by pecking. The tip is packed with touch receptors for sorting seeds from grit.'},
+      {n:'Wattles',t:'heat and signals',a:[438,125],p:[520,150],d:'Help cool the bird. Smaller on hens than on roosters.'},
+      {n:'Earlobe',t:'egg color clue',a:[414,95],p:[330,60],d:'A rough rule breeders use: red earlobes often mean brown eggs, white earlobes often mean white eggs.'},
+      {n:'Hackle',t:'neck feathers',a:[410,160],p:[300,120],d:'Neck feathers with rounded tips on a hen. They flare out when she is threatened.'},
+      {n:'Back',t:'',a:[270,195],p:[250,150],d:'Broad and flat on a laying hen, giving room for the egg-making organs inside.'},
+      {n:'Wing',t:'short-burst flight',a:[260,250],p:[60,250],d:'Chickens can fly short distances to escape or reach a roost. The record flight lasted 13 seconds.'},
+      {n:'Tail feathers',t:'fan-shaped',a:[115,165],p:[60,110],d:'A hen\'s tail is a neat fan, held fairly upright. No sickle feathers.'},
+      {n:'Fluff',t:'soft underfeathers',a:[190,345],p:[110,370],d:'Downy feathers around the vent and thighs keep the hen warm and cover her eggs when she sits on the nest.'},
+      {n:'Hock joint',t:'the ankle',a:[262,385],p:[150,410],d:'Looks like a backward knee, but it is the ankle. The real knee is hidden in the feathers.'},
+      {n:'Shank',t:'scaled leg',a:[300,430],p:[380,420],d:'Fused foot bones covered in scales, a reminder of reptile ancestors. Its color is set by breed.'},
+      {n:'Toes & claws',t:'four toes',a:[330,465],p:[430,494],d:'Three toes forward, one back. The claws are used for scratching up food from the ground.'}]},
     rooster:{draw:rooOuter,parts:[
-      {n:'Comb',t:'large, deep red',a:[482,46],p:[430,22],d:'Much bigger than a hen\'s. Its size and color signal health and testosterone to hens and rivals.'},
-      {n:'Wattles',t:'long and swinging',a:[506,140],p:[556,152],d:'Roosters shake their wattles while calling hens over to food, a display called tidbitting.'},
-      {n:'Hackle',t:'pointed neck feathers',a:[476,150],p:[546,108],d:'Long, pointed, glossy feathers. Pointed hackles are one of the surest ways to tell a young rooster from a hen.'},
-      {n:'Cape',t:'',a:[418,200],p:[394,140],d:'Where the hackle drapes over the shoulders and the top of the back.'},
-      {n:'Shoulder',t:'',a:[452,246],p:[530,236],d:'The front edge of the wing where it meets the body, tucked under the hackle.'},
-      {n:'Wing bow',t:'',a:[424,262],p:[528,284],d:'The upper front of the folded wing, often a brighter color on roosters.'},
-      {n:'Back',t:'',a:[350,212],p:[344,160],d:'Shorter and narrower than a hen\'s, sloping down into the saddle.'},
-      {n:'Saddle',t:'pointed back feathers',a:[294,232],p:[286,166],d:'Long pointed feathers on the lower back that hang over the wing tips. Hens\' saddle feathers are short and round.'},
-      {n:'Sickle feathers',t:'curved tail feathers',a:[96,104],p:[64,52],d:'The long curved feathers that arch over the tail. Only roosters grow them.'},
-      {n:'Main tail',t:'',a:[176,150],p:[200,94],d:'The straight tail feathers underneath the sickles, the same set a hen has.'},
-      {n:'Lesser sickles',t:'',a:[148,262],p:[94,300],d:'Shorter curved feathers at the sides of the tail.'},
-      {n:'Fluff',t:'',a:[272,322],p:[212,352],d:'Soft downy feathers around the thighs and vent.'},
-      {n:'Hock joint',t:'the ankle',a:[360,402],p:[300,412],d:'Looks like a backward knee, but it is the ankle.'},
-      {n:'Spur',t:'bone plus keratin',a:[344,437],p:[290,446],d:'A sharp point on the back of the leg with a bony core. It keeps growing, so you can roughly age a rooster by its spurs.'},
-      {n:'Toes & claws',t:'',a:[400,474],p:[448,500],d:'Same four toes as a hen, used for scratching and for holding a perch.'}]},
+      {n:'Comb',t:'large, deep red',a:[165,75],p:[230,40],d:'Much bigger than a hen\'s. Its size and color signal health and testosterone to hens and rivals.'},
+      {n:'Wattles',t:'long and swinging',a:[150,150],p:[60,180],d:'Roosters shake their wattles while calling hens over to food, a display called tidbitting.'},
+      {n:'Hackle',t:'pointed neck feathers',a:[200,160],p:[260,120],d:'Long, pointed, glossy feathers. Pointed hackles are one of the surest ways to tell a young rooster from a hen.'},
+      {n:'Cape',t:'',a:[230,215],p:[262,175],d:'Where the hackle drapes over the shoulders and the top of the back.'},
+      {n:'Shoulder',t:'',a:[200,260],p:[50,270],d:'The front edge of the wing where it meets the body, tucked under the hackle.'},
+      {n:'Wing bow',t:'',a:[240,290],p:[60,320],d:'The upper front of the folded wing, often a brighter color on roosters.'},
+      {n:'Back',t:'',a:[300,232],p:[336,192],d:'Shorter and narrower than a hen\'s, sloping down into the saddle.'},
+      {n:'Saddle',t:'pointed back feathers',a:[375,220],p:[560,190],d:'Long pointed feathers on the lower back that hang over the wing tips. Hens\' saddle feathers are short and round.'},
+      {n:'Sickle feathers',t:'curved tail feathers',a:[460,190],p:[530,130],d:'The long curved feathers that arch over the tail. Only roosters grow them.'},
+      {n:'Main tail',t:'',a:[445,240],p:[540,250],d:'The straight tail feathers underneath the sickles, the same set a hen has.'},
+      {n:'Lesser sickles',t:'',a:[410,270],p:[520,310],d:'Shorter curved feathers at the sides of the tail.'},
+      {n:'Fluff',t:'',a:[330,370],p:[400,400],d:'Soft downy feathers around the thighs and vent.'},
+      {n:'Hock joint',t:'the ankle',a:[258,405],p:[140,395],d:'Looks like a backward knee, but it is the ankle.'},
+      {n:'Spur',t:'bone plus keratin',a:[325,430],p:[380,440],d:'A sharp point on the back of the leg with a bony core. It keeps growing, so you can roughly age a rooster by its spurs.'},
+      {n:'Toes & claws',t:'',a:[220,465],p:[262,505],d:'Same four toes as a hen, used for scratching and for holding a perch.'}]},
     inner:{draw:henInner,parts:[
       {n:'Skull',t:'light and thin',a:[470,94],p:[512,46],d:'Paper-thin bone with air spaces keeps the head light. The eye socket takes up much of it.'},
       {n:'Beak bones',t:'incisive & mandible',a:[518,118],p:[562,140],d:'The upper beak is built on the incisive (premaxilla) bone, the lower on the mandible. A small quadrate bone lets the upper beak flex up when the mouth opens.'},
