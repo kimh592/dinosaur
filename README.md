@@ -6,7 +6,7 @@ An interactive field notebook about the chicken (*Gallus gallus domesticus*), ma
 
 - **Anatomy:** egg, embryo, chick and adult, outside and inside, plus a hen vs. rooster comparison
 - **Field Guide:** 13 breeds as hens and roosters, plus feather types and patterns
-- **Timeline:** from the first shelled egg to today, plus a chicken's 24-hour day
+- **Timeline:** a chicken's 24-hour day, plus the journey from the first shelled egg to today
 - **Intelligence:** a quiz written from a chicken's point of view
 - **Relationships:** how chickens connect to the environment and to people
 
