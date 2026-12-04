@@ -163,7 +163,7 @@ a{color:inherit}
 /* field guide */
 .gridcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .breed{display:grid;gap:10px;align-content:start}
-.breed .plate{aspect-ratio:510/480}
+.breed .plate{aspect-ratio:1/1}
 .breed .plate .cap{right:auto;left:14px;bottom:auto;top:8px}
 .breed h4{font-size:21px;font-weight:800;letter-spacing:-.015em}
 .breed .meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
@@ -183,7 +183,7 @@ a{color:inherit}
 .feather .tagl{font-family:var(--f-body);color:var(--note);font-size:13px;font-weight:500;line-height:1.2}
 .feather p{font-size:13.5px;color:var(--muted);line-height:1.45}
 /* field guide photos: image files instead of drawn plates */
-.plate img.photo{display:block;width:100%;height:100%;object-fit:cover}
+.plate img.photo{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
 .plate .missing{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;font-family:var(--f-mono);font-size:11px;line-height:1.4;color:var(--muted);border:1.5px dashed var(--line);border-radius:6px;word-break:break-all}
 
 /* timeline */
@@ -1212,11 +1212,11 @@ $('#lineup').addEventListener('click',e=>{const b=e.target.closest('.mini');if(!
 
 /* ---------- field guide ---------- */
 /* Field Guide pictures are image files. Put them in the IMG_DIR folder with these names:
-   breeds:           <breed>-hen.jpg and <breed>-rooster.jpg   (e.g. silkie-hen.jpg)
-   feather types:    feather-type-<type>.jpg                   (e.g. feather-type-down.jpg)
-   feather patterns: feather-pattern-<pattern>.jpg             (e.g. feather-pattern-laced.jpg)
-   Change IMG_EXT if your files are .png or .webp. A missing file shows its expected name on the page. */
-const IMG_DIR='images/field-guide/', IMG_EXT='.jpg';
+   breeds:           <breed>-hen.png and <breed>-rooster.png   (e.g. silkie-hen.png)
+   feather types:    feather-type-<type>.png                   (e.g. feather-type-down.png)
+   feather patterns: feather-pattern-<pattern>.png             (e.g. feather-pattern-laced.png)
+   Change IMG_EXT if your files are .jpg or .webp. A missing file shows its expected name on the page. */
+const IMG_DIR='images/field-guide/', IMG_EXT='.png';
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const imgTag=(file,alt)=>`<img class="photo" src="${IMG_DIR}${file}" alt="${alt}" loading="lazy" onerror="this.outerHTML='<span class=&quot;missing&quot;>${IMG_DIR}${file}</span>'">`;
 let guideDone=false, gSex='hen';
